@@ -45,6 +45,7 @@ export function ComboboxMobile<Value>({
   onClear,
   className,
   renderItem,
+  isItemDisabled,
   startIcon,
   itemToStringLabel,
   getItemKey,
@@ -147,6 +148,7 @@ export function ComboboxMobile<Value>({
               <BaseCombobox.Item
                 key={getItemKey ? getItemKey(option) : index}
                 value={option}
+                disabled={isItemDisabled?.(option)}
                 className={styles.mobileItem}
               >
                 {renderItem

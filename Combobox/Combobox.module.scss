@@ -132,9 +132,9 @@
   }
 
   &[data-disabled] {
-    opacity: 0.5;
+    color: var(--color-grey-400);
     cursor: not-allowed;
-    pointer-events: none;
+    background-color: transparent;
   }
 }
 
@@ -196,8 +196,8 @@
   }
 
   &[data-disabled] {
-    opacity: 0.5;
-    pointer-events: none;
+    color: var(--color-grey-400);
+    cursor: not-allowed;
   }
 }
 

@@ -46,6 +46,7 @@ export function ComboboxDesktop<Value>({
   hideTrigger,
   onClear,
   renderItem,
+  isItemDisabled,
   setOpen,
   itemToStringLabel,
   getItemKey,
@@ -168,6 +169,7 @@ export function ComboboxDesktop<Value>({
                 <ComboboxItem
                   key={getItemKey ? getItemKey(option) : index}
                   value={option}
+                  disabled={isItemDisabled?.(option)}
                 >
                   {renderItem
                     ? renderItem(option)

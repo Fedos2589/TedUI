@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Combobox } from './Combobox'
 
@@ -117,5 +117,62 @@ describe('mobile Combobox focus after picking', () => {
 
     const dialog = await screen.findByRole('dialog')
     expect(field.getAttribute('aria-controls')).toBe(dialog.id)
+  })
+})
+
+describe.each([
+  ['desktop', {}],
+  ['mobile', { forceMobile: true }],
+])('%s Combobox isItemDisabled', (_name, extra) => {
+  const options = ['Anna', 'Boris', 'Vika']
+  const isItemDisabled = (o: string) => o === 'Vika'
+
+  const open = async (onValueChange = vi.fn()) => {
+    render(
+      <Combobox
+        options={options}
+        label="Pick"
+        isItemDisabled={isItemDisabled}
+        onValueChange={onValueChange}
+        {...extra}
+      />,
+    )
+    const field = screen.getByRole('combobox')
+    if ('forceMobile' in extra) fireEvent.keyDown(field, { key: 'Enter' })
+    else
+      fireEvent.click(
+        screen.getByRole('button', { name: 'common.action.show_options' }),
+      )
+    await screen.findByRole('option', { name: 'Vika' })
+    return onValueChange
+  }
+
+  it('marks the disabled item aria-disabled and ignores a click on it', async () => {
+    const onValueChange = await open()
+
+    const vika = screen.getByRole('option', { name: 'Vika' })
+    expect(vika.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(vika)
+
+    expect(onValueChange).not.toHaveBeenCalled()
+  })
+
+  it('still selects an enabled item', async () => {
+    const onValueChange = await open()
+
+    fireEvent.click(screen.getByRole('option', { name: 'Anna' }))
+
+    expect(onValueChange).toHaveBeenCalledWith('Anna', expect.anything())
+  })
+
+  it('does not select the disabled item with the keyboard', async () => {
+    const onValueChange = await open()
+    const inputs = screen.getAllByRole('combobox')
+    const input = inputs[inputs.length - 1]
+
+    for (let i = 0; i < 3; i++) fireEvent.keyDown(input, { key: 'ArrowDown' })
+    fireEvent.keyDown(input, { key: 'Enter' })
+
+    expect(onValueChange).not.toHaveBeenCalledWith('Vika', expect.anything())
   })
 })
