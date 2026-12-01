@@ -11,6 +11,9 @@ Part of the kit rules from `AGENTS.md`, split out so it loads only when the work
   `tokens.scss`. In TSX, where a raw value is unavoidable (canvas, a 3rd-party config,
   SVG props): `colors` from `colors.ts`. Never a hex/rgba literal in a module —
   literals are what make a theme (dark, a product palette) impossible later.
+- **Borders and selection.** The border of anything typed into or pressed, on white, is
+  not lighter than `grey-400`; the selected state uses the main button's blue
+  (`--btn-blue-bg`).
 - **Screen height** — `dvh` (or `svh` / `lvh`), never `vh`: on phones `100vh` is taller
   than the screen while the browser bars show and ignores the keyboard.
   `styles/viewportUnits.test.ts` fails on a plain `vh` in any `.scss` / `.tsx`.
