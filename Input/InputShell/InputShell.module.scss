@@ -217,20 +217,20 @@
 
 .scheme-white {
   background-color: var(--color-bw-white);
-  border-color: var(--color-grey-100);
+  border-color: var(--color-grey-400);
 
   &:hover:not(.disabled):not(.error) {
     background-color: var(--color-grey-50);
-    border-color: var(--color-grey-200);
+    border-color: var(--color-grey-500);
   }
 
   &:focus-within:not(.disabled):not(.error) {
-    border-color: var(--color-grey-300);
+    border-color: var(--color-blue-300);
   }
 
   &:active:not(.disabled):not(.error) {
     background-color: var(--color-grey-50);
-    border-color: var(--color-grey-300);
+    border-color: var(--color-grey-500);
   }
 
   .control::placeholder {

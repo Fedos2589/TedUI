@@ -20,7 +20,7 @@
   font: inherit;
   cursor: pointer;
   box-sizing: border-box;
-  border: 1px solid var(--color-grey-200);
+  border: 1px solid var(--color-grey-400);
   background: var(--color-bw-white);
   color: var(--color-grey-500);
   border-radius: var(--radius-md);
@@ -32,8 +32,8 @@
   }
 
   &[data-selected] {
-    border-color: var(--color-grey-500);
-    background: var(--color-grey-500);
+    border-color: var(--btn-blue-bg);
+    background: var(--btn-blue-bg);
     color: var(--color-bw-white);
   }
 
