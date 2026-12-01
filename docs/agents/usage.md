@@ -122,6 +122,12 @@ they blur themselves on pointer release, so without it focus is lost on close.
 - **12 or 24 hours is the browser's choice** (`09:00 AM` on an en-US system); the value
   you get is always minutes.
 
+## Combobox: showing an option that can't be picked
+
+`isItemDisabled={(item) => boolean}` keeps an unavailable option in the list, greyed out and
+unselectable by click and keyboard (desktop and the mobile sheet). The kit doesn't say
+_why_ — do that with `renderItem` (a hint line under the option).
+
 ## DatePicker: the one component that needs something installed
 
 `DatePicker` is built on **dayjs**, and the kit does not ship it: dayjs is an

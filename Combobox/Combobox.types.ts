@@ -47,6 +47,9 @@ export interface ComboboxProps<Value = string> {
   /** Extra class on the desktop dropdown popup — e.g. to widen it past the anchor width. */
   popupClassName?: string
   renderItem?: (item: Value) => ReactNode
+  // An unavailable option stays in the list but can't be picked. Say why with
+  // `renderItem` (e.g. a hint line under it).
+  isItemDisabled?: (item: Value) => boolean
   /**
    * Stable React key for each option. Defaults to the array index, but list
    * items whose labels can collide (e.g. US cities sharing a name across

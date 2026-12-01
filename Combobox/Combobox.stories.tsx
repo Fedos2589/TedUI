@@ -253,9 +253,10 @@ const EmailCombobox = (args: Callbacks) => {
   // A typo is a suggestion, not an error: normal field styling, helper slot,
   // and the fix is one tap away.
   const typoHint = typo ? (
-    <Typography color="grey-500"  variant="t3">
+    <Typography color="grey-500" variant="t3">
       Did you mean{' '}
-      <Typography color="blue-300" 
+      <Typography
+        color="blue-300"
         component="span"
         variant="t3"
         className={styles.inlineSuggestion}
@@ -631,4 +632,28 @@ const TriggerCombobox = (args: Callbacks) => {
 // stretches it across the enclosing field instead of the small trigger.
 export const CustomTrigger: Story = {
   render: (args) => <TriggerCombobox {...args} />,
+}
+
+const staff = ['Anna', 'Boris', 'Vika']
+const unavailable: Record<string, string> = { Vika: 'On leave until Monday' }
+
+// `isItemDisabled` keeps an option in the list but unpickable; `renderItem`
+// says why.
+export const DisabledItems: Story = {
+  render: (args) => (
+    <Combobox<string>
+      onValueChange={args.onValueChange}
+      label="Master"
+      options={staff}
+      isItemDisabled={(name) => name in unavailable}
+      renderItem={(name) => (
+        <div>
+          <div>{name}</div>
+          {name in unavailable && (
+            <Typography variant="t3">{unavailable[name]}</Typography>
+          )}
+        </div>
+      )}
+    />
+  ),
 }
