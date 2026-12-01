@@ -207,3 +207,21 @@ export const ButtonMatrix: Story = {
     )
   },
 }
+
+export const AsLink: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 12 }}>
+      <Button href="https://example.com" target="_blank" colorScheme="blue">
+        Solid link
+      </Button>
+      <Button
+        href="https://example.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="ghost"
+      >
+        Ghost link
+      </Button>
+    </div>
+  ),
+}
