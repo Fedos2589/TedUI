@@ -93,3 +93,16 @@
 .empty {
   margin: 0;
 }
+
+// keepHeight: every day's times share one grid cell, the cell is as tall as the tallest
+.stack {
+  display: grid;
+}
+
+.layer {
+  grid-area: 1 / 1;
+
+  &[data-hidden] {
+    visibility: hidden;
+  }
+}

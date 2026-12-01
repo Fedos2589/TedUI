@@ -89,4 +89,28 @@ describe('SlotPicker', () => {
     fireEvent.click(screen.getAllByRole('radio', { name: /Tue/ })[0])
     expect(onDayChange).toHaveBeenCalledWith('d2')
   })
+
+  describe('keepHeight', () => {
+    const daysWithSlots = [
+      { ...days[0], slots },
+      { ...days[1], slots: [{ id: 't1', label: '09:00' }] },
+      { ...days[2], slots: [] },
+    ]
+
+    it("exposes only the selected day's times and makes the others inert", () => {
+      setup({ days: daysWithSlots, keepHeight: true })
+      expect(screen.getAllByRole('radiogroup', { name: 'Times' }).length).toBe(
+        1,
+      )
+      const hidden = document.querySelector('[inert]')
+      expect(hidden?.textContent).toBe('09:00')
+      expect(hidden?.getAttribute('aria-hidden')).toBe('true')
+    })
+
+    it('still picks a time on the selected day', () => {
+      const { onChange } = setup({ days: daysWithSlots, keepHeight: true })
+      fireEvent.click(screen.getByRole('radio', { name: /12:00/ }))
+      expect(onChange).toHaveBeenCalledWith('s3')
+    })
+  })
 })

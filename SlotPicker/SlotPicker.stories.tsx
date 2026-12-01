@@ -50,21 +50,27 @@ const groups: SlotPickerSlot[] = [
 const Template = ({
   days,
   slotsByDay,
+  keepHeight,
 }: {
   days: SlotPickerDay[]
   slotsByDay: (dayId: string) => SlotPickerSlot[]
+  keepHeight?: boolean
 }) => {
+  const withSlots = keepHeight
+    ? days.map((d) => ({ ...d, slots: slotsByDay(d.id) }))
+    : days
   const [day, setDay] = useState(days[0].id)
   const [value, setValue] = useState<string | null>(null)
   return (
     <SlotPicker
-      days={days}
+      days={withSlots}
       day={day}
       onDayChange={(id) => {
         setDay(id)
         setValue(null)
       }}
       slots={slotsByDay(day)}
+      keepHeight={keepHeight}
       value={value}
       onChange={setValue}
       emptyText="No free times this day"
@@ -89,4 +95,27 @@ export const GroupsWithHints: Story = {
 
 export const EmptyDay: Story = {
   render: () => <Template days={makeDays(7, [0])} slotsByDay={() => []} />,
+}
+
+// Days with 2, 9 and 0 times: the area stays as tall as the 9, nothing below moves
+export const KeepHeight: Story = {
+  render: () => (
+    <>
+      <Template
+        keepHeight
+        days={makeDays(3, [2])}
+        slotsByDay={(d) =>
+          d === 'd0'
+            ? hours.slice(0, 2)
+            : d === 'd1'
+              ? [...hours, ...hours.slice(0, 3)].map((h, i) => ({
+                  ...h,
+                  id: `${h.id}-${i}`,
+                }))
+              : []
+        }
+      />
+      <p>Below the picker — it must not move when the day changes.</p>
+    </>
+  ),
 }
