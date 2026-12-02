@@ -264,6 +264,11 @@ system (a kit change), don't hard-code one.
   `{ isMobile, isDesktop }`. The server and first paint assume **mobile** and reconcile
   on hydration — don't branch markup on it where a CSS mixin would do, or desktop users
   see the mobile layout flash.
+- **Two actions in a bar**: `<ActionBar row flush>` — `row` puts the buttons in one row on
+  desktop (stacked full width on mobile), `flush` drops the bar's side padding on mobile so
+  the buttons line up with a page that has its own side padding. Don't override the bar's
+  layout or padding with a class. Keep the buttons the same `size`; with `fullWidth` a
+  button stretches vertically inside a tall flex column, so keep them in the bar.
 - **Primary action on mobile stays reachable**: the main CTA of a step/flow goes in
   `ActionBar` (`fullWidth` buttons), not left below the fold after long content or under
   the keyboard. A hand-rolled `position: sticky; bottom: 0` bar ends up under the keys on
