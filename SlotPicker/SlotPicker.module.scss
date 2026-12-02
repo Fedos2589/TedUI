@@ -11,6 +11,12 @@
   overflow-x: auto;
   padding: 4px;
   scroll-snap-type: x proximity;
+  // The strip scrolls by swipe, keys and drag; a bar under the days is noise
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .day,
@@ -65,8 +71,9 @@
 }
 
 .slots {
-  display: flex;
-  flex-wrap: wrap;
+  // Equal columns that fill the row: the right edge is straight, not ragged
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
   gap: 8px;
 }
 
@@ -76,7 +83,7 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-width: 88px;
+  min-width: 0;
   min-height: 44px;
   padding: 8px 12px;
 }
