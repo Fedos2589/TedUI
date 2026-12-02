@@ -20,6 +20,8 @@
   -webkit-tap-highlight-color: transparent;
   outline: none;
   height: 32px;
+  // Rendered as a link (`href`), it is still a button: no underline.
+  text-decoration: none;
 
   &:focus:not(:focus-visible) {
     outline: none;
