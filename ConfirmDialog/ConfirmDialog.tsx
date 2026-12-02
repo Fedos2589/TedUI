@@ -45,6 +45,8 @@ export const ConfirmDialog = ({
       role="alertdialog"
       finalFocus={finalFocus}
       onClose={onClose}
+      // Empty, but it takes the slack of the footer row: the buttons sit at its end.
+      footerStart={<span />}
       buttons={[
         {
           variant: 'ghost',
