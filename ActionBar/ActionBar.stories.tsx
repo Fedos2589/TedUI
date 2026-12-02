@@ -80,3 +80,20 @@ export const SingleAction: Story = {
     </form>
   ),
 }
+
+// Two ways to go on: a row on desktop, stacked on a phone. `flush` drops the
+// bar's own side padding on a phone, for a page that has its own margins.
+export const TwoActions: Story = {
+  render: () => (
+    <div style={{ maxWidth: 480, padding: '0 16px' }}>
+      <ActionBar row flush>
+        <Button variant="solid" colorScheme="blue" fullWidth>
+          Change time
+        </Button>
+        <Button variant="ghost" colorScheme="red" fullWidth>
+          Cancel booking
+        </Button>
+      </ActionBar>
+    </div>
+  ),
+}

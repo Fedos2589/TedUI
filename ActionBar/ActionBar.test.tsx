@@ -38,3 +38,18 @@ test('rises by the height the keyboard covers, and settles back', () => {
   expect(bar.style.getPropertyValue('--keyboard-inset')).toBe('0px')
   expect(screen.getByRole('button', { name: 'Continue' })).toBeTruthy()
 })
+
+test('row and flush are marks on the bar, off by default', () => {
+  const { rerender } = render(<ActionBar data-testid="bar">x</ActionBar>)
+  const bar = screen.getByTestId('bar')
+  expect(bar.hasAttribute('data-row')).toBe(false)
+  expect(bar.hasAttribute('data-flush')).toBe(false)
+
+  rerender(
+    <ActionBar data-testid="bar" row flush>
+      x
+    </ActionBar>,
+  )
+  expect(bar.hasAttribute('data-row')).toBe(true)
+  expect(bar.hasAttribute('data-flush')).toBe(true)
+})

@@ -6,7 +6,13 @@ import type { ComponentProps, CSSProperties } from 'react'
 import { useKeyboardInset } from '../hooks/useKeyboardInset'
 import styles from './ActionBar.module.scss'
 
-export type ActionBarProps = ComponentProps<'div'>
+export type ActionBarProps = ComponentProps<'div'> & {
+  /** Two ways to go on: side by side on desktop (stacked on mobile). */
+  row?: boolean
+  /** On mobile the bar takes no side padding of its own: its buttons line up
+   * with a page that has its own side margins. */
+  flush?: boolean
+}
 
 // The main action(s) of a form or a step. On mobile it is pinned to the bottom
 // of the screen, above the home indicator, and rises above the on-screen
@@ -16,6 +22,8 @@ export const ActionBar = ({
   className,
   style,
   children,
+  row,
+  flush,
   ...props
 }: ActionBarProps) => {
   const keyboardInset = useKeyboardInset()
@@ -29,6 +37,8 @@ export const ActionBar = ({
         { ...style, '--keyboard-inset': `${keyboardInset}px` } as CSSProperties
       }
       data-keyboard-open={keyboardInset > 0 || undefined}
+      data-row={row || undefined}
+      data-flush={flush || undefined}
     >
       {children}
     </div>

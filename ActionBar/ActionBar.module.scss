@@ -19,4 +19,16 @@
       padding-bottom: var(--spacing-12);
     }
   }
+
+  &[data-row] {
+    @include desktop {
+      flex-direction: row;
+    }
+  }
+
+  &[data-flush] {
+    @include mobile {
+      padding-inline: 0;
+    }
+  }
 }
