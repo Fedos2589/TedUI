@@ -1,0 +1,121 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+
+  // A settings row: label on one edge, switch on the other.
+  &.start {
+    justify-content: space-between;
+  }
+
+  // Only the label and the switch react to a click, so only they show it.
+  .label,
+  .root {
+    cursor: pointer;
+  }
+
+  &.pending .label,
+  &.pending .root {
+    cursor: progress;
+  }
+
+  &.disabled .label,
+  &.disabled .root {
+    cursor: not-allowed;
+  }
+
+  &.disabled .label,
+  &.disabled .hint {
+    color: var(--color-grey-300);
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-bw-black);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--color-grey-500);
+}
+
+// Track size per `size`; the thumb is the track's height minus its 2px inset, and it
+// travels the track's width minus its height. `large` is iOS UISwitch (51×31, thumb 27).
+.small {
+  --switch-width: 36px;
+  --switch-height: 22px;
+}
+
+.medium {
+  --switch-width: 44px;
+  --switch-height: 26px;
+}
+
+.large {
+  --switch-width: 51px;
+  --switch-height: 31px;
+}
+
+.root {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  padding: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-grey-200);
+  // The off track is a control's border on white: not lighter than grey-400.
+  box-shadow: inset 0 0 0 1px var(--color-grey-400);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+
+  &[data-checked] {
+    background-color: var(--btn-blue-bg);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-blue-300);
+    outline-offset: 2px;
+  }
+
+  &[data-disabled] {
+    opacity: 0.4;
+  }
+}
+
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--switch-height) - 4px);
+  height: calc(var(--switch-height) - 4px);
+  border-radius: 50%;
+  background-color: var(--color-bw-white);
+  box-shadow: var(--shadow-switch-thumb);
+  color: var(--color-grey-400);
+  transition: transform 200ms ease;
+
+  &[data-checked] {
+    transform: translateX(calc(var(--switch-width) - var(--switch-height)));
+    color: var(--btn-blue-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .thumb {
+    transition: none;
+  }
+}

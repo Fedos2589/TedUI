@@ -40,7 +40,7 @@ diff; after it merges, K5 releases the next **minor** (`v0.11.0`).
 
 ---
 
-### - [ ] K1: unchecked `Checkbox` border (item 11)
+### - [x] K1: unchecked `Checkbox` border (item 11)
 
 **Skills:** `kit-styles`. **Files:** `Checkbox/styles.module.scss`, `docs/agents/usage.md`.
 
@@ -51,7 +51,7 @@ diff; after it merges, K5 releases the next **minor** (`v0.11.0`).
 **Check:** `npm test`; Storybook Checkbox: an unchecked box is visible on white. Commit `style(checkbox):
 a visible unchecked border`.
 
-### - [ ] K2: `Switch`, like the iPhone's (item 14)
+### - [x] K2: `Switch`, like the iPhone's (item 14)
 
 **Skills:** `add-component`, `kit-a11y`, `kit-tests`. **Files:** create `Switch/Switch.tsx`,
 `Switch.module.scss`, `Switch.stories.tsx`, `Switch.dom.test.tsx`, `index.tsx`; `package.json`
@@ -72,7 +72,7 @@ exports / `optimizeDeps` note if `add-component` says so; `docs/agents/usage.md`
 **Check:** `npm test -- Switch`; Storybook: off, on, disabled, pending, long label. Commit
 `feat: Switch`.
 
-### - [ ] K3: `ScheduleGrid` column header sticks (item 5)
+### - [x] K3: `ScheduleGrid` column header sticks (item 5)
 
 **Skills:** `kit-styles`, `kit-tests`. **Files:** `ScheduleGrid/ScheduleGrid.module.scss`,
 `ScheduleGrid.tsx` if the structure needs it, `ScheduleGrid.stories.tsx` (a story inside a 400px
@@ -87,7 +87,7 @@ exports / `optimizeDeps` note if `add-component` says so; `docs/agents/usage.md`
 **Check:** Storybook story: scrolled down, masters' names visible; `npm test`. Commit
 `fix(schedule-grid): the column header sticks`.
 
-### - [ ] K4: the current nav item (items 4, 13)
+### - [x] K4: the current nav item (items 4, 13)
 
 **Skills:** `add-component` (decide: a `Button` look or a `NavItem`), `kit-styles`, `kit-a11y`.
 **Files:** `Button/Button.tsx` + `Button.module.scss` + story, or a new `NavItem/`; `usage.md`.

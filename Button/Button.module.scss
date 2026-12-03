@@ -153,6 +153,26 @@
   }
 }
 
+// A navigation link. The current one differs in fill and weight, not only in hue.
+.nav {
+  background: transparent;
+  color: var(--color-grey-600);
+
+  &:hover:not([data-disabled]):not([aria-current='page']) {
+    background: var(--color-grey-50);
+  }
+
+  &[aria-current='page'] {
+    background: var(--color-grey-100);
+    color: var(--color-bw-black);
+    font-weight: 700;
+  }
+
+  &[data-disabled] {
+    color: var(--color-grey-300);
+  }
+}
+
 .grey {
   &.solid {
     background: var(--btn-grey-bg);

@@ -58,8 +58,9 @@ import { Typography } from 'ted-ui' // root — works, but see below
 
 | Instead of                                             | Use                                                                                                                                                                                                                                                                                                                                               |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<button>`, an `<a>`/`<div>` styled as a button        | `Button` with explicit `variant` (`solid \| ghost`) and `colorScheme` (`black \| grey \| white \| lightBlue \| blue \| red \| lightRed \| outline`); link-style text buttons are `variant="ghost"`                                                                                                                                                |
+| `<button>`, an `<a>`/`<div>` styled as a button        | `Button` with explicit `variant` (`solid \| ghost \| nav`) and `colorScheme` (`black \| grey \| white \| lightBlue \| blue \| red \| lightRed \| outline`); link-style text buttons are `variant="ghost"`                                                                                                                                         |
 | a link that looks like a button, or any link in app UI | `Button` with `href` (`target`, `rel`) or `render={<Link to=… />}` for the router; main → solid, secondary → `variant="ghost"`; a link can't be `disabled`                                                                                                                                                                                        |
+| a link in a navigation (a row, a sheet's menu)         | `Button variant="nav"` with `href` or `render={<Link … />}`; the current one gets `aria-current="page"` (fill + weight, not only colour); sheet rows: `fullWidth align="left"` and an icon in the children (`aria-hidden`); `colorScheme` does nothing                                                                                            |
 | an icon-only button                                    | `IconButton` with `aria-label` naming the action                                                                                                                                                                                                                                                                                                  |
 | `<input>`, `<textarea>`                                | `Input`, `Input/Textarea` (`autoGrow`, `minRows`, `maxRows`) with `label`                                                                                                                                                                                                                                                                         |
 | a time of day (opening hours, a slot start)            | `TimePicker` — `value`/`onChange` are minutes after midnight, native picker                                                                                                                                                                                                                                                                       |
@@ -69,6 +70,7 @@ import { Typography } from 'ted-ui' // root — works, but see below
 | a static pill / status                                 | `Tag` or `Label`                                                                                                                                                                                                                                                                                                                                  |
 | an unread/notification count badge                     | `Counter` (`size` `S \| M`, `variant` `number \| dot`, `colorScheme` `red \| green \| grey \| white`)                                                                                                                                                                                                                                             |
 | radio buttons / checkboxes                             | `RadioGroup` + `Radio`, `Checkbox`                                                                                                                                                                                                                                                                                                                |
+| an on/off setting                                      | `Switch` — controlled: `checked` + `onCheckedChange`; `size` `small \| medium \| large` (default `medium`); `pending` while the change is confirmed                                                                                                                                                                                               |
 | a dropdown with search                                 | `Combobox`                                                                                                                                                                                                                                                                                                                                        |
 | a date or date-range field                             | `DatePicker` — needs dayjs, see below                                                                                                                                                                                                                                                                                                             |
 | tabs                                                   | `Tabs`, `TabsRounded`                                                                                                                                                                                                                                                                                                                             |
@@ -97,6 +99,9 @@ they blur themselves on pointer release, so without it focus is lost on close.
 
 ## ScheduleGrid: what the consumer provides
 
+- **A scroll box around it.** The grid doesn't scroll itself: put it in a box with a height
+  (or width) and `overflow: auto`, and the column header and the time gutter stick to that
+  box's edges. Without a box it just grows with the page.
 - **A keyboard route for `onEmptyClick`.** Clicking empty space is mouse-only (there is no
   focusable cell per minute), so the screen also needs a plain button («New booking») that
   does the same thing.
@@ -173,8 +178,8 @@ and the `Input` props the trigger passes through — is in Storybook.
   a kit component's colors, paddings, radius, font or height from app CSS. It works
   today only because of stylesheet order, breaks on the next kit release, and forks the
   design system per screen.
-- **Borders are part of the look**: the kit's field and cell borders are `grey-400` on
-  white; don't lighten them from the app.
+- **Borders are part of the look**: the kit's field, cell **and checkbox** borders are
+  `grey-400` on white; don't lighten them from the app.
 - **Need a different look → it's a kit change** (a new `variant`/`colorScheme`/`size`),
   not an override.
 - **Don't target kit internals**: no `:global([class*="Button"])`, no selectors on the

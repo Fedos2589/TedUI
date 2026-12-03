@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { fn } from 'storybook/test'
+import { RiCalendarLine, RiGroupLine, RiSettings3Line } from '@remixicon/react'
 import { Button } from './Button'
 
 const meta: Meta<typeof Button> = {
@@ -223,5 +224,52 @@ export const AsLink: Story = {
         Ghost link
       </Button>
     </div>
+  ),
+}
+
+const navItems = [
+  { label: 'Calendar', icon: RiCalendarLine, current: true },
+  { label: 'Clients', icon: RiGroupLine },
+  { label: 'Settings', icon: RiSettings3Line },
+]
+
+export const NavRow: Story = {
+  render: () => (
+    <nav aria-label="Main" style={{ display: 'flex', gap: 4 }}>
+      {navItems.map(({ label, current }) => (
+        <Button
+          key={label}
+          href="#"
+          variant="nav"
+          aria-current={current ? 'page' : undefined}
+        >
+          {label}
+        </Button>
+      ))}
+    </nav>
+  ),
+}
+
+export const NavSheet: Story = {
+  render: () => (
+    <nav
+      aria-label="Main"
+      style={{ display: 'flex', flexDirection: 'column', gap: 4, width: 280 }}
+    >
+      {navItems.map(({ label, icon: Icon, current }) => (
+        <Button
+          key={label}
+          href="#"
+          variant="nav"
+          size="large"
+          fullWidth
+          align="left"
+          aria-current={current ? 'page' : undefined}
+        >
+          <Icon size={20} aria-hidden />
+          {label}
+        </Button>
+      ))}
+    </nav>
   ),
 }

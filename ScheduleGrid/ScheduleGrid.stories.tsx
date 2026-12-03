@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import { expect, waitFor } from 'storybook/test'
 import { ScheduleGrid, type ScheduleGridColumn } from './ScheduleGrid'
 
 const meta: Meta<typeof ScheduleGrid> = {
@@ -113,7 +114,7 @@ export const ManyColumns: Story = {
   },
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 420 }}>
+      <div style={{ maxWidth: 420, overflow: 'auto' }}>
         <Story />
       </div>
     ),
@@ -185,5 +186,35 @@ export const FadedItems: Story = {
         ],
       },
     ],
+  },
+}
+
+// The grid sits in a fixed-height scroll box (as in the app): the column header
+// and the time gutter stay put while the box scrolls to 08:00.
+export const StickyHeader: Story = {
+  args: {
+    columns: day,
+    startMinute: 0,
+    endMinute: 24 * 60,
+  },
+  decorators: [
+    (Story) => (
+      <div
+        data-testid="box"
+        style={{ height: 400, maxWidth: 420, overflow: 'auto' }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    const box = canvas.getByTestId('box')
+    box.scrollTop = 8 * 64
+    const header = canvas.getByText('Anna')
+    await waitFor(() =>
+      expect(header.getBoundingClientRect().top).toBe(
+        box.getBoundingClientRect().top,
+      ),
+    )
   },
 }

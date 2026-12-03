@@ -7,7 +7,9 @@ import { Spinner } from '../Spinner/Spinner'
 import styles from './Button.module.scss'
 
 export type ButtonSize = 'small' | 'medium' | 'large'
-export type ButtonVariant = 'solid' | 'ghost'
+// 'nav': a link in a navigation (a row, or a full-width row of a sheet); it has its own
+// colors, so `colorScheme` does nothing. The current page's link carries aria-current="page".
+export type ButtonVariant = 'solid' | 'ghost' | 'nav'
 export type ButtonColorScheme =
   | 'black'
   | 'grey'
@@ -80,7 +82,7 @@ export const Button = ({
         styles.button,
         styles[size],
         styles[variant],
-        styles[colorScheme],
+        variant !== 'nav' && styles[colorScheme],
         className,
         { [styles.fullWidth]: fullWidth, [styles.loading]: loading },
         align && styles[`align_${align}`],

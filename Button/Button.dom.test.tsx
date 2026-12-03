@@ -59,4 +59,18 @@ describe('Button as a link', () => {
 
     expect(screen.getByRole('button', { name: 'Go' })).toBeTruthy()
   })
+
+  it('marks the current nav link for assistive tech', () => {
+    render(
+      <Button href="/calendar" variant="nav" aria-current="page">
+        Calendar
+      </Button>,
+    )
+
+    expect(
+      screen
+        .getByRole('link', { name: 'Calendar' })
+        .getAttribute('aria-current'),
+    ).toBe('page')
+  })
 })
