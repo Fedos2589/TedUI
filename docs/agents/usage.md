@@ -98,6 +98,9 @@ they blur themselves on pointer release, so without it focus is lost on close.
 
 ## ScheduleGrid: what the consumer provides
 
+- **A scroll box around it.** The grid doesn't scroll itself: put it in a box with a height
+  (or width) and `overflow: auto`, and the column header and the time gutter stick to that
+  box's edges. Without a box it just grows with the page.
 - **A keyboard route for `onEmptyClick`.** Clicking empty space is mouse-only (there is no
   focusable cell per minute), so the screen also needs a plain button («New booking») that
   does the same thing.

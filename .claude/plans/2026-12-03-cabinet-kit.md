@@ -72,7 +72,7 @@ exports / `optimizeDeps` note if `add-component` says so; `docs/agents/usage.md`
 **Check:** `npm test -- Switch`; Storybook: off, on, disabled, pending, long label. Commit
 `feat: Switch`.
 
-### - [ ] K3: `ScheduleGrid` column header sticks (item 5)
+### - [x] K3: `ScheduleGrid` column header sticks (item 5)
 
 **Skills:** `kit-styles`, `kit-tests`. **Files:** `ScheduleGrid/ScheduleGrid.module.scss`,
 `ScheduleGrid.tsx` if the structure needs it, `ScheduleGrid.stories.tsx` (a story inside a 400px
