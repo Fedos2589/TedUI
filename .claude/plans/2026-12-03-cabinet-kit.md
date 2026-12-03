@@ -40,7 +40,7 @@ diff; after it merges, K5 releases the next **minor** (`v0.11.0`).
 
 ---
 
-### - [ ] K1: unchecked `Checkbox` border (item 11)
+### - [x] K1: unchecked `Checkbox` border (item 11)
 
 **Skills:** `kit-styles`. **Files:** `Checkbox/styles.module.scss`, `docs/agents/usage.md`.
 

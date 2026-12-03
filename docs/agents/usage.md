@@ -173,8 +173,8 @@ and the `Input` props the trigger passes through — is in Storybook.
   a kit component's colors, paddings, radius, font or height from app CSS. It works
   today only because of stylesheet order, breaks on the next kit release, and forks the
   design system per screen.
-- **Borders are part of the look**: the kit's field and cell borders are `grey-400` on
-  white; don't lighten them from the app.
+- **Borders are part of the look**: the kit's field, cell **and checkbox** borders are
+  `grey-400` on white; don't lighten them from the app.
 - **Need a different look → it's a kit change** (a new `variant`/`colorScheme`/`size`),
   not an override.
 - **Don't target kit internals**: no `:global([class*="Button"])`, no selectors on the
