@@ -14,6 +14,7 @@ const meta = {
     onCheckedChange: fn(),
   },
   argTypes: {
+    size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
     labelPlacement: { control: 'inline-radio', options: ['start', 'end'] },
   },
   decorators: [
@@ -31,6 +32,23 @@ type Story = StoryObj<typeof meta>
 export const Off: Story = {}
 
 export const On: Story = { args: { checked: true } }
+
+export const AllSizes: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {(['small', 'medium', 'large'] as const).map((size) => (
+        <div
+          key={size}
+          style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
+        >
+          <Switch {...args} size={size} label={size} checked={false} />
+          <Switch {...args} size={size} label={`${size}, on`} checked />
+          <Switch {...args} size={size} label={`${size}, pending`} pending />
+        </div>
+      ))}
+    </div>
+  ),
+}
 
 export const LabelAtEnd: Story = { args: { labelPlacement: 'end' } }
 

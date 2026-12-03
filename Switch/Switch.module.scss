@@ -47,14 +47,30 @@
   color: var(--color-grey-500);
 }
 
-// iOS UISwitch: 51×31 track, 27px thumb inset by 2px.
+// Track size per `size`; the thumb is the track's height minus its 2px inset, and it
+// travels the track's width minus its height. `large` is iOS UISwitch (51×31, thumb 27).
+.small {
+  --switch-width: 36px;
+  --switch-height: 22px;
+}
+
+.medium {
+  --switch-width: 44px;
+  --switch-height: 26px;
+}
+
+.large {
+  --switch-width: 51px;
+  --switch-height: 31px;
+}
+
 .root {
   all: unset;
   box-sizing: border-box;
   position: relative;
   flex-shrink: 0;
-  width: 51px;
-  height: 31px;
+  width: var(--switch-width);
+  height: var(--switch-height);
   padding: 2px;
   border-radius: 9999px;
   background-color: var(--color-grey-200);
@@ -83,8 +99,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 27px;
-  height: 27px;
+  width: calc(var(--switch-height) - 4px);
+  height: calc(var(--switch-height) - 4px);
   border-radius: 50%;
   background-color: var(--color-bw-white);
   box-shadow: var(--shadow-switch-thumb);
@@ -92,7 +108,7 @@
   transition: transform 200ms ease;
 
   &[data-checked] {
-    transform: translateX(20px);
+    transform: translateX(calc(var(--switch-width) - var(--switch-height)));
     color: var(--btn-blue-bg);
   }
 }

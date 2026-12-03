@@ -7,6 +7,8 @@ import styles from './Switch.module.scss'
 import { Typography } from '../Typography'
 import { Spinner } from '../Spinner/Spinner'
 
+export type SwitchSize = 'small' | 'medium' | 'large'
+
 export interface SwitchProps extends Omit<
   ComponentProps<typeof BaseSwitch.Root>,
   | 'checked'
@@ -22,6 +24,7 @@ export interface SwitchProps extends Omit<
   // Controlled only: «on» is what the parent says, a click just asks for it.
   checked: boolean
   onCheckedChange: (checked: boolean) => void
+  size?: SwitchSize
   label: ReactNode
   // 'start': label on the left, switch on the right — a settings row.
   labelPlacement?: 'start' | 'end'
@@ -34,6 +37,7 @@ export const Switch = ({
   checked,
   onCheckedChange,
   label,
+  size = 'medium',
   labelPlacement = 'start',
   pending = false,
   hint,
@@ -65,7 +69,7 @@ export const Switch = ({
   const control = (
     <BaseSwitch.Root
       id={controlId}
-      className={styles.root}
+      className={cn(styles.root, styles[size])}
       nativeButton
       render={<button type="button" />}
       checked={checked}
