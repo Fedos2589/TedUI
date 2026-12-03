@@ -29,6 +29,7 @@ const meta: Meta<typeof TagSelect> = {
     multiple: { control: 'boolean' },
     colorScheme: { control: 'select', options: ['blue', 'grey', 'emerald'] },
     size: { control: 'select', options: ['small', 'medium', 'big'] },
+    align: { control: 'inline-radio', options: ['center', 'start'] },
   },
   args: {
     onChange: fn(),
@@ -42,11 +43,13 @@ const Controlled = ({
   multiple = true,
   colorScheme = 'blue',
   size = 'medium',
+  align = 'center',
   onChange,
 }: {
   multiple?: boolean
   colorScheme?: 'blue' | 'grey' | 'emerald'
   size?: 'small' | 'medium' | 'big'
+  align?: 'center' | 'start'
   onChange?: (value: number[]) => void
 }) => {
   const [value, setValue] = useState<number[]>([3, 8, 12])
@@ -62,6 +65,7 @@ const Controlled = ({
       multiple={multiple}
       colorScheme={colorScheme}
       size={size}
+      align={align}
     />
   )
 }
@@ -76,4 +80,8 @@ export const Single: Story = {
 
 export const Grey: Story = {
   render: (args) => <Controlled colorScheme="grey" onChange={args.onChange} />,
+}
+
+export const AlignStart: Story = {
+  render: (args) => <Controlled align="start" onChange={args.onChange} />,
 }

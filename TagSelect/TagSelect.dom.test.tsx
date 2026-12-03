@@ -11,6 +11,28 @@ const options = [
 ]
 
 describe('TagSelect', () => {
+  it('centres the chips by default and starts them at the left on request', () => {
+    const { rerender } = render(
+      <TagSelect
+        options={options}
+        value={[]}
+        onChange={vi.fn()}
+        aria-label="g"
+      />,
+    )
+    expect(screen.getByRole('group').getAttribute('data-align')).toBe('center')
+    rerender(
+      <TagSelect
+        options={options}
+        value={[]}
+        onChange={vi.fn()}
+        align="start"
+        aria-label="g"
+      />,
+    )
+    expect(screen.getByRole('group').getAttribute('data-align')).toBe('start')
+  })
+
   it('exposes options as toggle buttons', () => {
     render(<TagSelect options={options} value={[]} onChange={vi.fn()} />)
     expect(

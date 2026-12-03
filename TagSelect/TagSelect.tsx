@@ -17,6 +17,8 @@ export interface TagSelectProps<V extends string | number = number> {
   multiple?: boolean
   colorScheme?: TagColorScheme
   size?: TagSize
+  /** Where a row of chips starts when it doesn't fill the width. */
+  align?: 'center' | 'start'
   className?: string
   'aria-label'?: string
   'aria-labelledby'?: string
@@ -29,6 +31,7 @@ export const TagSelect = <V extends string | number = number>({
   multiple = true,
   colorScheme = 'blue',
   size = 'medium',
+  align = 'center',
   className,
   ...props
 }: TagSelectProps<V>) => {
@@ -45,7 +48,12 @@ export const TagSelect = <V extends string | number = number>({
   }
 
   return (
-    <div role="group" className={cn(styles.root, className)} {...props}>
+    <div
+      role="group"
+      data-align={align}
+      className={cn(styles.root, className)}
+      {...props}
+    >
       {options.map((option) => {
         const isActive = value.includes(option.value)
         return (
