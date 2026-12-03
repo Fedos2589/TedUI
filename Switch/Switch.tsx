@@ -9,7 +9,15 @@ import { Spinner } from '../Spinner/Spinner'
 
 export interface SwitchProps extends Omit<
   ComponentProps<typeof BaseSwitch.Root>,
-  'checked' | 'defaultChecked' | 'onCheckedChange' | 'children' | 'readOnly'
+  | 'checked'
+  | 'defaultChecked'
+  | 'onCheckedChange'
+  | 'children'
+  | 'readOnly'
+  // the component wires these itself
+  | 'render'
+  | 'nativeButton'
+  | 'aria-labelledby'
 > {
   // Controlled only: «on» is what the parent says, a click just asks for it.
   checked: boolean
@@ -31,20 +39,22 @@ export const Switch = ({
   hint,
   disabled,
   className,
+  id: idProp,
   'aria-describedby': describedBy,
   ...props
 }: SwitchProps) => {
   const id = useId()
   const labelId = `${id}-label`
-  const controlId = `${id}-control`
+  const controlId = idProp ?? `${id}-control`
   const hintId = `${id}-hint`
+  const hasHint = hint != null && hint !== false
 
   const text = (
     <span className={styles.text}>
       <label id={labelId} htmlFor={controlId} className={styles.label}>
         <Typography variant="t2">{label}</Typography>
       </label>
-      {hint && (
+      {hasHint && (
         <Typography variant="t3" id={hintId} className={styles.hint}>
           {hint}
         </Typography>
@@ -66,12 +76,12 @@ export const Switch = ({
       aria-busy={pending || undefined}
       aria-labelledby={labelId}
       aria-describedby={
-        [hint && hintId, describedBy].filter(Boolean).join(' ') || undefined
+        [hasHint && hintId, describedBy].filter(Boolean).join(' ') || undefined
       }
       {...props}
     >
       <BaseSwitch.Thumb className={styles.thumb}>
-        {pending && <Spinner size="small" className={styles.spinner} />}
+        {pending && <Spinner size="small" />}
       </BaseSwitch.Thumb>
     </BaseSwitch.Root>
   )
@@ -80,7 +90,11 @@ export const Switch = ({
     <div
       className={cn(
         styles.wrapper,
-        { [styles.disabled]: disabled, [styles.pending]: pending },
+        {
+          [styles.start]: labelPlacement === 'start',
+          [styles.disabled]: disabled,
+          [styles.pending]: pending,
+        },
         className,
       )}
     >

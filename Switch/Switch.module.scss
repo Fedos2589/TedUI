@@ -1,17 +1,33 @@
 .wrapper {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  cursor: pointer;
   user-select: none;
 
-  &.pending {
+  // A settings row: label on one edge, switch on the other.
+  &.start {
+    justify-content: space-between;
+  }
+
+  // Only the label and the switch react to a click, so only they show it.
+  .label,
+  .root {
+    cursor: pointer;
+  }
+
+  &.pending .label,
+  &.pending .root {
     cursor: progress;
   }
 
-  &.disabled {
+  &.disabled .label,
+  &.disabled .root {
     cursor: not-allowed;
+  }
+
+  &.disabled .label,
+  &.disabled .hint {
+    color: var(--color-grey-300);
   }
 }
 
@@ -42,11 +58,15 @@
   padding: 2px;
   border-radius: 9999px;
   background-color: var(--color-grey-200);
-  cursor: inherit;
-  transition: background-color 200ms ease;
+  // The off track is a control's border on white: not lighter than grey-400.
+  box-shadow: inset 0 0 0 1px var(--color-grey-400);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
 
   &[data-checked] {
     background-color: var(--btn-blue-bg);
+    box-shadow: none;
   }
 
   &:focus-visible {
@@ -75,11 +95,6 @@
     transform: translateX(20px);
     color: var(--btn-blue-bg);
   }
-}
-
-.spinner {
-  width: 14px;
-  height: 14px;
 }
 
 @media (prefers-reduced-motion: reduce) {

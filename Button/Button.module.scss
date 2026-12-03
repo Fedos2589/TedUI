@@ -158,7 +158,7 @@
   background: transparent;
   color: var(--color-grey-600);
 
-  &:hover:not([data-disabled]) {
+  &:hover:not([data-disabled]):not([aria-current='page']) {
     background: var(--color-grey-50);
   }
 

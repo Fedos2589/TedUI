@@ -88,6 +88,31 @@ describe('Switch', () => {
     expect(onCheckedChange).not.toHaveBeenCalled()
   })
 
+  it("toggles by a click on the label, also with the consumer's own id", async () => {
+    const onCheckedChange = vi.fn()
+    const user = userEvent.setup()
+    render(
+      <Switch
+        id="email"
+        checked={false}
+        label="Email"
+        onCheckedChange={onCheckedChange}
+      />,
+    )
+
+    await user.click(screen.getByText('Email'))
+
+    expect(screen.getByRole('switch').id).toBe('email')
+    expect(onCheckedChange).toHaveBeenCalledWith(true)
+  })
+
+  it('describes the switch by a hint of 0, not leaving it undescribed', () => {
+    render(<Switch checked label="Email" hint={0} onCheckedChange={vi.fn()} />)
+
+    const id = screen.getByRole('switch').getAttribute('aria-describedby')
+    expect(document.getElementById(id!)?.textContent).toBe('0')
+  })
+
   it('describes the switch with its hint', () => {
     render(
       <Switch

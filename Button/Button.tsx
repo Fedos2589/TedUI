@@ -82,7 +82,7 @@ export const Button = ({
         styles.button,
         styles[size],
         styles[variant],
-        styles[colorScheme],
+        variant !== 'nav' && styles[colorScheme],
         className,
         { [styles.fullWidth]: fullWidth, [styles.loading]: loading },
         align && styles[`align_${align}`],
