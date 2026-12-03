@@ -87,7 +87,7 @@ exports / `optimizeDeps` note if `add-component` says so; `docs/agents/usage.md`
 **Check:** Storybook story: scrolled down, masters' names visible; `npm test`. Commit
 `fix(schedule-grid): the column header sticks`.
 
-### - [ ] K4: the current nav item (items 4, 13)
+### - [x] K4: the current nav item (items 4, 13)
 
 **Skills:** `add-component` (decide: a `Button` look or a `NavItem`), `kit-styles`, `kit-a11y`.
 **Files:** `Button/Button.tsx` + `Button.module.scss` + story, or a new `NavItem/`; `usage.md`.
