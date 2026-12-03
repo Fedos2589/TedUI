@@ -51,7 +51,7 @@ diff; after it merges, K5 releases the next **minor** (`v0.11.0`).
 **Check:** `npm test`; Storybook Checkbox: an unchecked box is visible on white. Commit `style(checkbox):
 a visible unchecked border`.
 
-### - [ ] K2: `Switch`, like the iPhone's (item 14)
+### - [x] K2: `Switch`, like the iPhone's (item 14)
 
 **Skills:** `add-component`, `kit-a11y`, `kit-tests`. **Files:** create `Switch/Switch.tsx`,
 `Switch.module.scss`, `Switch.stories.tsx`, `Switch.dom.test.tsx`, `index.tsx`; `package.json`

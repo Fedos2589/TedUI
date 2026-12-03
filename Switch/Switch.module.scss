@@ -1,0 +1,90 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+
+  &.pending {
+    cursor: progress;
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-bw-black);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--color-grey-500);
+}
+
+// iOS UISwitch: 51×31 track, 27px thumb inset by 2px.
+.root {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  flex-shrink: 0;
+  width: 51px;
+  height: 31px;
+  padding: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-grey-200);
+  cursor: inherit;
+  transition: background-color 200ms ease;
+
+  &[data-checked] {
+    background-color: var(--btn-blue-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-blue-300);
+    outline-offset: 2px;
+  }
+
+  &[data-disabled] {
+    opacity: 0.4;
+  }
+}
+
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background-color: var(--color-bw-white);
+  box-shadow: var(--shadow-switch-thumb);
+  color: var(--color-grey-400);
+  transition: transform 200ms ease;
+
+  &[data-checked] {
+    transform: translateX(20px);
+    color: var(--btn-blue-bg);
+  }
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .thumb {
+    transition: none;
+  }
+}

@@ -107,6 +107,11 @@
   --radius-sm: 4px;
   --radius-md: 8px;
 
+  // The thumb of Switch, as on iOS UISwitch.
+  --shadow-switch-thumb:
+    0 3px 8px rgb(0 0 0 / 15%),
+    0 3px 1px rgb(0 0 0 / 6%);
+
   // -------------------------------------------------------------------------
   // Button Color Tokens (state-based)
   // -------------------------------------------------------------------------
