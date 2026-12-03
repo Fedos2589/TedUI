@@ -4,6 +4,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+
+  &[data-align='start'] {
+    justify-content: flex-start;
+  }
 }
 
 .disabled {
