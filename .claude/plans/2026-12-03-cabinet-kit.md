@@ -103,6 +103,6 @@ exports / `optimizeDeps` note if `add-component` says so; `docs/agents/usage.md`
 **Check:** Storybook: a nav row with a current item, a sheet column with icons. Commit `feat: the
 current nav item`.
 
-### - [ ] K5: release
+### - [x] K5: release
 
 **Skill:** `release`. Minor bump (`v0.11.0`), tag, notes listing K1–K4. Then the app's C18.
