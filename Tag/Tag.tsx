@@ -7,9 +7,9 @@ import { RiCloseLine } from '@remixicon/react'
 import { IconButton } from '../IconButton/IconButton'
 import styles from './Tag.module.scss'
 
-export type TagVariant = 'filled' | 'outlined'
+export type TagVariant = 'filled' | 'outlined' | 'tinted'
 export type TagSize = 'small' | 'medium' | 'big'
-export type TagColorScheme = 'blue' | 'grey' | 'emerald' | 'orange'
+export type TagColorScheme = 'blue' | 'grey' | 'emerald' | 'orange' | 'red'
 
 export interface TagProps extends Omit<ComponentProps<'div'>, 'color'> {
   variant?: TagVariant

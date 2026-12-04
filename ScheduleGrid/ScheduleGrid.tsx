@@ -111,15 +111,19 @@ export const ScheduleGrid = ({
         <div className={styles.gutter} aria-hidden>
           <div className={styles.header} />
           <div className={styles.body}>
-            {hours.map((minute) => (
-              <span
-                key={minute}
-                className={styles.hourLabel}
-                style={{ top: percent(minute) }}
-              >
-                {clock(minute)}
-              </span>
-            ))}
+            {/* A label sits centred on its line; on the top edge it would go
+                under the sticky column header and be cut in half. */}
+            {hours
+              .filter((minute) => minute !== startMinute)
+              .map((minute) => (
+                <span
+                  key={minute}
+                  className={styles.hourLabel}
+                  style={{ top: percent(minute) }}
+                >
+                  {clock(minute)}
+                </span>
+              ))}
           </div>
         </div>
         {columns.map((column, index) => (

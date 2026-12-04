@@ -32,7 +32,7 @@ const meta: Meta<typeof Tag> = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['filled', 'outlined'],
+      options: ['filled', 'outlined', 'tinted'],
     },
     size: {
       control: 'select',
@@ -40,7 +40,7 @@ const meta: Meta<typeof Tag> = {
     },
     colorScheme: {
       control: 'select',
-      options: ['blue', 'grey', 'emerald', 'orange'],
+      options: ['blue', 'grey', 'emerald', 'orange', 'red'],
     },
     isActive: { control: 'boolean' },
   },
@@ -87,6 +87,15 @@ export const ColorSchemes: Story = {
       <Tag label="Emerald Outlined" colorScheme="emerald" variant="outlined" />
       <Tag label="Orange" colorScheme="orange" />
       <Tag label="Orange Outlined" colorScheme="orange" variant="outlined" />
+      <Tag label="Red" colorScheme="red" />
+      <Tag label="Red Outlined" colorScheme="red" variant="outlined" />
+      <div style={{ background: 'var(--color-grey-100)', padding: 12 }}>
+        <Tag label="Blue Tinted" colorScheme="blue" variant="tinted" />{' '}
+        <Tag label="Grey Tinted" colorScheme="grey" variant="tinted" />{' '}
+        <Tag label="Emerald Tinted" colorScheme="emerald" variant="tinted" />{' '}
+        <Tag label="Orange Tinted" colorScheme="orange" variant="tinted" />{' '}
+        <Tag label="Red Tinted" colorScheme="red" variant="tinted" />
+      </div>
     </div>
   ),
 }
@@ -107,6 +116,8 @@ export const States: Story = {
         <Tag label="Emerald · Selected" colorScheme="emerald" isActive />
         <Tag label="Orange · Initial" colorScheme="orange" />
         <Tag label="Orange · Selected" colorScheme="orange" isActive />
+        <Tag label="Red · Initial" colorScheme="red" />
+        <Tag label="Red · Selected" colorScheme="red" isActive />
       </div>
       <div style={row}>
         <Tag

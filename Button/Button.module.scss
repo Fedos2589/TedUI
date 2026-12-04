@@ -153,18 +153,21 @@
   }
 }
 
-// A navigation link. The current one differs in fill and weight, not only in hue.
+// A navigation link. The current one differs in fill and weight, not only in hue:
+// the others are regular, so a menu of seven rows is not seven bold lines, and
+// the current one is the blue of the primary button.
 .nav {
   background: transparent;
   color: var(--color-grey-600);
+  font-weight: 500;
 
   &:hover:not([data-disabled]):not([aria-current='page']) {
     background: var(--color-grey-50);
   }
 
   &[aria-current='page'] {
-    background: var(--color-grey-100);
-    color: var(--color-bw-black);
+    background: var(--color-grey-blue-100);
+    color: var(--color-blue-300);
     font-weight: 700;
   }
 

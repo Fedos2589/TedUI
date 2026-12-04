@@ -90,6 +90,9 @@
 .footer {
   display: flex;
   align-items: center;
+  // The buttons stand at the end of the row, where the eye looks for the
+  // primary one; a `footerStart` takes the slack before them.
+  justify-content: flex-end;
   gap: 12px;
   padding: 20px 20px 0;
 }

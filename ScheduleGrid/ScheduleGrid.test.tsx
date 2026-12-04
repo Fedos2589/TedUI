@@ -38,6 +38,19 @@ describe('ScheduleGrid', () => {
     expect(onItemClick).toHaveBeenCalledWith('anna', 'b1')
   })
 
+  it('leaves the time label off the top edge, where the sticky header would cut it', () => {
+    render(
+      <ScheduleGrid
+        aria-label="Day"
+        columns={columns}
+        startMinute={0}
+        endMinute={180}
+      />,
+    )
+    expect(screen.queryByText('00:00')).toBeNull()
+    expect(screen.getByText('01:00')).toBeTruthy()
+  })
+
   it('renders items as plain text without onItemClick', () => {
     render(
       <ScheduleGrid
