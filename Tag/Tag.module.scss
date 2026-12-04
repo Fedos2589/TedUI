@@ -190,6 +190,19 @@
   }
 }
 
+.filled.red {
+  background-color: var(--color-red-50);
+  color: var(--color-red-400);
+
+  &:not(.selected):hover {
+    background-color: var(--color-red-100);
+  }
+
+  &:not(.selected):active {
+    background-color: var(--color-red-200);
+  }
+}
+
 // =============================================================================
 // Outlined (Type=Show more / Show less)
 // =============================================================================
@@ -251,6 +264,50 @@
   }
 }
 
+.outlined.red {
+  background-color: transparent;
+  border-color: var(--color-red-100);
+  color: var(--color-red-400);
+
+  &:not(.selected):hover {
+    background-color: var(--color-red-50);
+  }
+
+  &:not(.selected):active {
+    background-color: var(--color-red-100);
+  }
+}
+
+// =============================================================================
+// Tinted — a filled tag for a grey card: the one step deeper fill still shows
+// on grey-100, where the plain filled tag (the 50 step) all but vanishes.
+// =============================================================================
+
+.tinted.blue {
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-300);
+}
+
+.tinted.grey {
+  background-color: var(--color-grey-200);
+  color: var(--color-grey-500);
+}
+
+.tinted.emerald {
+  background-color: var(--color-emerald-100);
+  color: var(--color-emerald-400);
+}
+
+.tinted.orange {
+  background-color: var(--color-orange-100);
+  color: var(--color-orange-400);
+}
+
+.tinted.red {
+  background-color: var(--color-red-100);
+  color: var(--color-red-400);
+}
+
 // =============================================================================
 // Selected — solid accent fill + white text (overrides both variants).
 // grey is the exception: the accent fill would read as a disabled chip, so the
@@ -277,6 +334,12 @@
 
 .orange.selected {
   background-color: var(--color-orange-300);
+  border-color: transparent;
+  color: var(--color-bw-white);
+}
+
+.red.selected {
+  background-color: var(--color-red-300);
   border-color: transparent;
   color: var(--color-bw-white);
 }
