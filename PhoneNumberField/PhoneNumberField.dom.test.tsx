@@ -41,3 +41,28 @@ describe('PhoneNumberField country button', () => {
     ).toBeTruthy()
   })
 })
+
+describe('PhoneNumberField colorScheme', () => {
+  const renderField = (colorScheme?: 'white' | 'grey') =>
+    render(
+      <PhoneNumberField
+        country="RU"
+        nationalNumber=""
+        colorScheme={colorScheme}
+        countries={[{ code: 'RU', callingCode: '7', name: 'Russia' }]}
+        onCountryChange={vi.fn()}
+        onNationalNumberChange={vi.fn()}
+      />,
+    ).container
+
+  it('is grey by default', () => {
+    const container = renderField()
+    expect(container.querySelector('[class*="scheme-grey"]')).toBeTruthy()
+    expect(container.querySelector('[class*="scheme-white"]')).toBeNull()
+  })
+
+  it('passes white to the input', () => {
+    const container = renderField('white')
+    expect(container.querySelector('[class*="scheme-white"]')).toBeTruthy()
+  })
+})
