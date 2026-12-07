@@ -46,6 +46,15 @@ export const Checked: Story = {
   ),
 }
 
+export const Unchecked: Story = {
+  render: (args) => (
+    <RadioGroup onValueChange={args.onValueChange}>
+      <Radio value="a" label="Unchecked, grey-400 border" />
+      <Radio value="b" label="Another option" />
+    </RadioGroup>
+  ),
+}
+
 export const Disabled: Story = {
   render: (args) => (
     <RadioGroup onValueChange={args.onValueChange}>
