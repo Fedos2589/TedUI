@@ -7,6 +7,7 @@ import type { Country } from 'react-phone-number-input'
 import { Button } from '../Button'
 import { Combobox } from '../Combobox/Combobox'
 import { Input } from '../Input'
+import type { InputColorScheme } from '../Input/InputShell/InputShell'
 import { Typography } from '../Typography'
 import {
   CountryOption,
@@ -27,6 +28,7 @@ export interface PhoneNumberFieldProps {
   /** Overrides the list built from the current locale — mainly for stories. */
   countries?: CountryOption[]
   label?: ReactNode
+  colorScheme?: InputColorScheme
   error?: boolean
   errorText?: ReactNode
   disabled?: boolean
@@ -44,6 +46,7 @@ export const PhoneNumberField = ({
   onNationalNumberChange,
   countries,
   label,
+  colorScheme = 'grey',
   error,
   errorText,
   disabled,
@@ -117,7 +120,7 @@ export const PhoneNumberField = ({
       name={name}
       required={required}
       size="big"
-      colorScheme="grey"
+      colorScheme={colorScheme}
       className={cn(styles.field, className)}
       label={label}
       aria-label={label ? undefined : t('common.title.phone_number')}

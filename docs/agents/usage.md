@@ -134,6 +134,11 @@ they blur themselves on pointer release, so without it focus is lost on close.
 unselectable by click and keyboard (desktop and the mobile sheet). The kit doesn't say
 _why_ — do that with `renderItem` (a hint line under the option).
 
+## PhoneNumberField: matching the form around it
+
+`colorScheme` (the `Input`'s: `grey` default, `white`, …) goes to its input — pass `white` when the
+field sits on a grey card, like the other fields there.
+
 ## DatePicker: the one component that needs something installed
 
 `DatePicker` is built on **dayjs**, and the kit does not ship it: dayjs is an
