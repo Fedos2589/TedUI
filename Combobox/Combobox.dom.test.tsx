@@ -287,3 +287,16 @@ describe('desktop Combobox shows the chosen option', () => {
     )
   })
 })
+
+describe('Combobox across the breakpoint', () => {
+  it('keeps the chosen label in the field when a phone becomes a desktop', () => {
+    const props = { options: ['Lena', 'Maša'], value: 'Lena', label: 'Master' }
+    const { rerender } = render(<Combobox {...props} forceMobile />)
+    rerender(<Combobox {...props} forceMobile={false} />)
+
+    expect(
+      (screen.getByRole('combobox', { name: 'Master' }) as HTMLInputElement)
+        .value,
+    ).toBe('Lena')
+  })
+})
