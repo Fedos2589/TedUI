@@ -64,3 +64,21 @@ test('a scrollable TabsRounded list does not grow a vertical scroll from the hit
     /overflow-y: hidden/,
   )
 })
+
+test('Tag: the body wins over the remove button area and stops at its own right edge', () => {
+  const rules = coarseRules(css('Tag/Tag.module.scss'))
+  expect(rules).toMatch(/\.body \{[^}]*z-index: 1/)
+  expect(rules).toMatch(/\.body::after \{[^}]*width: 100%/)
+})
+
+test('DatePicker desktop month arrows stand 20px apart on touch screens', () => {
+  expect(coarseRules(css('DatePicker/CalendarPanel.module.scss'))).toMatch(
+    /\.navArrowsDesktop \{[^}]*gap: 20px/,
+  )
+})
+
+test('TabsRounded small and medium rows keep their tabs apart on touch screens', () => {
+  const rules = coarseRules(css('TabsRounded/styles.module.scss'))
+  expect(rules).toMatch(/\.size_small \.list \{[^}]*gap: 20px 12px/)
+  expect(rules).toMatch(/\.size_medium \.list \{[^}]*gap: 12px 4px/)
+})

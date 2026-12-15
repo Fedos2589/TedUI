@@ -289,7 +289,11 @@ export const CalendarPanel = ({
           </Button>
         )}
 
-        <div className={styles.navArrows}>
+        <div
+          className={cn(styles.navArrows, {
+            [styles.navArrowsDesktop]: isDesktop,
+          })}
+        >
           <IconButton
             {...navArrow}
             aria-label={t('common.datePicker.prevMonth')}

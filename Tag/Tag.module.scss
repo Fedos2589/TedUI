@@ -59,6 +59,19 @@
   color: inherit;
   cursor: pointer;
   @include touch-target;
+
+  // The remove button's 44px area reaches over the end of the label. The body
+  // wins there, and its own area stops at its right edge so it never covers the
+  // drawn remove button.
+  @media (pointer: coarse) {
+    z-index: 1;
+
+    &::after {
+      left: 0;
+      width: 100%;
+      transform: translateY(-50%);
+    }
+  }
 }
 
 .label {

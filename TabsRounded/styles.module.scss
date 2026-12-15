@@ -184,6 +184,18 @@
   }
 }
 
+// A tab's 44px area reaches past its edge by (44 − size) / 2: the gaps keep it off
+// the neighbouring tab, in a row and between wrapped rows (row, then column).
+@media (pointer: coarse) {
+  .size_small .list {
+    gap: 20px 12px;
+  }
+
+  .size_medium .list {
+    gap: 12px 4px;
+  }
+}
+
 .size_big {
   .list {
     padding: 4px;

@@ -28,7 +28,7 @@ country chip 40×22. Eight component families in one session was too much, so it
 (it creates the mixin the others use). Rules for all three:
 
 - Mixin `touch-target` (K1a): under `@media (pointer: coarse)` the element gets `position: relative` and a
-  centred `::after` of at least 44×44 (`min()` with the element's own size when larger). Not on `nav` buttons
+  centred `::after` of at least 44×44 (`max(100%, 44px)`: the element's own size when larger). Not on `nav` buttons
   that are already full-row.
 - Neighbours must not overlap: where two targets sit closer than 44 between centres (an interval's trash and
   «+»), the gap in the component grows on coarse pointers — or stop and list them for the app.
@@ -47,7 +47,7 @@ country chip 40×22. Eight component families in one session was too much, so it
 Done: `Switch` got the mixin. The `Modal` cross is an `IconButton`, covered by K1a. The kit has no password
 toggle (the eye is the app's `endIcon`): it is fixed in the app if that is not a kit `IconButton`.
 
-**Files:** `Switch/Switch.module.scss`, `Modal/Modal.module.scss`, the `Input` password-toggle styles under
+**Files (planned; only `Switch` was touched, see above):** `Switch/Switch.module.scss`, `Modal/Modal.module.scss`, the `Input` password-toggle styles under
 `Input/InputShell/`, their tests and stories. Commit `fix: a 44 px hit area on touch screens (Switch, Modal, Input)`.
 
 #### - [x] K1c: `TagSelect`, `TabsRounded`, `PhoneNumberField`

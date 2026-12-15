@@ -185,6 +185,11 @@ and the `Input` props the trigger passes through — is in Storybook.
   design system per screen.
 - **Borders are part of the look**: the kit's field, cell **and checkbox** borders are
   `grey-400` on white; don't lighten them from the app.
+- **Don't set `position` on a kit `IconButton`, `Button`, `Switch`, `Tag` or tab from
+  app CSS.** On touch screens they are `position: relative` (their 44px tap area hangs
+  off it), at the same specificity as your `className`; whichever stylesheet loads last
+  wins, so `position: absolute` on them can break on phones only. Wrap the component
+  and position the wrapper.
 - **Need a different look → it's a kit change** (a new `variant`/`colorScheme`/`size`),
   not an override.
 - **Don't target kit internals**: no `:global([class*="Button"])`, no selectors on the

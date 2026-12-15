@@ -58,6 +58,13 @@
   gap: 8px;
 }
 
+// The desktop arrows are 24px: 20px apart their 44px areas meet without overlapping.
+.navArrowsDesktop {
+  @media (pointer: coarse) {
+    gap: 20px;
+  }
+}
+
 .weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
