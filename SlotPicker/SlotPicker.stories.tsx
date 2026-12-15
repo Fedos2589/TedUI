@@ -119,3 +119,19 @@ export const KeepHeight: Story = {
     </>
   ),
 }
+
+// The month is ready text on the first day shown and on the 1st; the row fades where it scrolls on
+export const WithMonths: Story = {
+  render: () => (
+    <Template
+      days={makeDays(21).map((d, i) =>
+        i === 0
+          ? { ...d, month: 'January' }
+          : i === 10
+            ? { ...d, month: 'February' }
+            : d,
+      )}
+      slotsByDay={() => hours}
+    />
+  ),
+}

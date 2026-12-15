@@ -62,7 +62,7 @@ overlapping areas (the later one wins) — the app's own rows, not the kit's.
 `PhoneNumberField/PhoneNumberField.module.scss`, tests and stories (`TabsRounded` has no test yet — add one).
 Also the neighbour-gap list for the app. Commit `fix: a 44 px hit area on touch screens (chips, tabs, phone)`.
 
-### - [ ] K2: `SlotPicker` — the month, the scroll, the class name, empty days
+### - [x] K2: `SlotPicker` — the month, the scroll, the class name, empty days
 
 `book:01.4, 01.5, 07.3, 10.2`.
 

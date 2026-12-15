@@ -90,6 +90,34 @@ describe('SlotPicker', () => {
     expect(onDayChange).toHaveBeenCalledWith('d2')
   })
 
+  it('shows a month above the day that carries one, and names the day with it', () => {
+    setup({
+      days: [
+        { id: 'd1', weekday: 'Mon', number: '30', month: 'Jan' },
+        { id: 'd2', weekday: 'Tue', number: '31' },
+        { id: 'd3', weekday: 'Wed', number: '1', month: 'Feb' },
+      ],
+    })
+    expect(screen.getByText('Jan')).toBeTruthy()
+    expect(screen.getAllByText(/^(Jan|Feb)$/).length).toBe(2)
+    const described = screen
+      .getByRole('radio', { name: /Wed/ })
+      .getAttribute('aria-describedby')
+    expect(document.getElementById(described ?? '')?.textContent).toBe('Feb')
+    expect(
+      screen
+        .getByRole('radio', { name: /Tue/ })
+        .getAttribute('aria-describedby'),
+    ).toBeNull()
+  })
+
+  it('sets a time hint in t4 or larger, never t6', () => {
+    setup()
+    const hint = screen.getByText('free 3 of 10')
+    expect(hint.className).toMatch(/t4/)
+    expect(hint.className).not.toMatch(/t6/)
+  })
+
   describe('keepHeight', () => {
     const daysWithSlots = [
       { ...days[0], slots },
