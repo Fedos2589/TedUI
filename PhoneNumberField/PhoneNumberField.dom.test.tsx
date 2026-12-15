@@ -66,3 +66,24 @@ describe('PhoneNumberField colorScheme', () => {
     expect(container.querySelector('[class*="scheme-white"]')).toBeTruthy()
   })
 })
+
+describe('PhoneNumberField size', () => {
+  const sizeClass = (container: HTMLElement) =>
+    container.querySelector('[class*="controlWrapper"]')?.className ?? ''
+
+  it('is the big field by default, the height of a medium Input when asked', () => {
+    const props = {
+      country: 'RU' as const,
+      countries: [{ code: 'RU' as const, callingCode: '7', name: 'Russia' }],
+      nationalNumber: '',
+      onCountryChange: vi.fn(),
+      onNationalNumberChange: vi.fn(),
+    }
+    const big = render(<PhoneNumberField {...props} />)
+    expect(sizeClass(big.container)).toContain('size-big')
+    big.unmount()
+
+    const medium = render(<PhoneNumberField {...props} size="medium" />)
+    expect(sizeClass(medium.container)).toContain('size-medium')
+  })
+})

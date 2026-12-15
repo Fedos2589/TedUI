@@ -1,9 +1,10 @@
 'use client'
 
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox'
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useBreakpoints from '../hooks/useBreakpoints'
+import { InsideModal } from '../Modal/InsideModal'
 import { ComboboxDesktop } from './ComboboxDesktop'
 import { ComboboxMobile } from './ComboboxMobile'
 import type { ComboboxProps } from './Combobox.types'
@@ -11,7 +12,9 @@ import type { ComboboxProps } from './Combobox.types'
 export function Combobox<Value = string>(props: ComboboxProps<Value>) {
   const { t } = useTranslation('ui-kit')
   const { isMobile: viewportIsMobile } = useBreakpoints()
-  const isMobile = props.forceMobile ?? viewportIsMobile
+  // Under a Modal the list opens beside the field, never as a sheet over the dialog.
+  const insideModal = useContext(InsideModal)
+  const isMobile = props.forceMobile ?? (viewportIsMobile && !insideModal)
   const [open, setOpen] = useState(false)
   const [resetKey, setResetKey] = useState(0)
   // The sheet's search needs a reset on open, so on a phone without an

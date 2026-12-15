@@ -2,6 +2,7 @@
 
 import { Dialog } from '@base-ui/react/dialog'
 import { ComponentProps, PropsWithChildren, ReactNode } from 'react'
+import { InsideModal } from './InsideModal'
 import styles from './Modal.module.scss'
 import classNames from 'classnames'
 import { Button } from '../Button'
@@ -71,88 +72,90 @@ export const Modal = ({
     >
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.overlay} />
-        <Dialog.Popup
-          id={id}
-          role={role}
-          finalFocus={finalFocus}
-          aria-modal="true"
-          className={styles.modalWrapper}
-          aria-label={ariaLabel}
-        >
-          <div className={styles.modal}>
-            <div className={styles.header}>
-              {onBack && (
-                <IconButton
-                  size="medium"
-                  colorScheme="white"
-                  aria-label={t('common.action.back')}
-                  onClick={onBack}
-                >
-                  <RiArrowLeftSLine size={20} aria-hidden />
-                </IconButton>
-              )}
-              <div className={styles.titleBlock}>
-                {title && (
-                  <Dialog.Title
-                    render={
-                      <Typography
-                        variant="h4"
-                        component="h2"
-                        className={styles.title}
-                      />
-                    }
+        <InsideModal.Provider value>
+          <Dialog.Popup
+            id={id}
+            role={role}
+            finalFocus={finalFocus}
+            aria-modal="true"
+            className={styles.modalWrapper}
+            aria-label={ariaLabel}
+          >
+            <div className={styles.modal}>
+              <div className={styles.header}>
+                {onBack && (
+                  <IconButton
+                    size="medium"
+                    colorScheme="white"
+                    aria-label={t('common.action.back')}
+                    onClick={onBack}
                   >
-                    {title}
-                  </Dialog.Title>
+                    <RiArrowLeftSLine size={20} aria-hidden />
+                  </IconButton>
                 )}
-                {subtitle && (
-                  <Dialog.Description
+                <div className={styles.titleBlock}>
+                  {title && (
+                    <Dialog.Title
+                      render={
+                        <Typography
+                          variant="h4"
+                          component="h2"
+                          className={styles.title}
+                        />
+                      }
+                    >
+                      {title}
+                    </Dialog.Title>
+                  )}
+                  {subtitle && (
+                    <Dialog.Description
+                      render={
+                        <Typography
+                          variant="t5"
+                          color="grey-400"
+                          className={styles.subtitle}
+                        />
+                      }
+                    >
+                      {subtitle}
+                    </Dialog.Description>
+                  )}
+                </div>
+                {onClose && (
+                  <Dialog.Close
                     render={
-                      <Typography
-                        variant="t5"
-                        color="grey-400"
-                        className={styles.subtitle}
-                      />
+                      <IconButton
+                        size="medium"
+                        colorScheme="white"
+                        aria-label={t('common.action.close')}
+                      >
+                        <RiCloseLine size={20} aria-hidden />
+                      </IconButton>
                     }
-                  >
-                    {subtitle}
-                  </Dialog.Description>
+                  />
                 )}
               </div>
-              {onClose && (
-                <Dialog.Close
-                  render={
-                    <IconButton
-                      size="medium"
-                      colorScheme="white"
-                      aria-label={t('common.action.close')}
-                    >
-                      <RiCloseLine size={20} aria-hidden />
-                    </IconButton>
-                  }
-                />
+
+              <div className={styles.content}>{children}</div>
+
+              {((buttons && buttons.length > 0) || footerStart) && (
+                <div
+                  className={classNames(
+                    styles.footer,
+                    columnButtons && styles.footerColumn,
+                  )}
+                >
+                  {footerStart && (
+                    <div className={styles.footerStart}>{footerStart}</div>
+                  )}
+                  {buttons?.map((button, index) => (
+                    <Button key={index} {...button} />
+                  ))}
+                </div>
               )}
             </div>
-
-            <div className={styles.content}>{children}</div>
-
-            {((buttons && buttons.length > 0) || footerStart) && (
-              <div
-                className={classNames(
-                  styles.footer,
-                  columnButtons && styles.footerColumn,
-                )}
-              >
-                {footerStart && (
-                  <div className={styles.footerStart}>{footerStart}</div>
-                )}
-                {buttons?.map((button, index) => (
-                  <Button key={index} {...button} />
-                ))}
-              </div>
-            )}
-          </div>
-        </Dialog.Popup>
+          </Dialog.Popup>
+        </InsideModal.Provider>
       </Dialog.Portal>
     </Dialog.Root>
   )
