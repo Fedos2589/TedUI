@@ -14,9 +14,11 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
   const isMobile = props.forceMobile ?? viewportIsMobile
   const [open, setOpen] = useState(false)
   const [resetKey, setResetKey] = useState(0)
-  // The sheet's search needs a reset on open, so without an `inputValue` prop the root's input is ours
+  // The sheet's search needs a reset on open, so on a phone without an
+  // `inputValue` prop the root's input is ours. On desktop it stays Base UI's:
+  // a controlled input would not show the chosen option's label.
   const [ownInput, setOwnInput] = useState('')
-  const inputValue = props.inputValue ?? ownInput
+  const inputValue = props.inputValue ?? (isMobile ? ownInput : undefined)
   const onInputValueChange = (next: string) => {
     setOwnInput(next)
     props.onInputValueChange?.(next)

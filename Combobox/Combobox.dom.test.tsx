@@ -263,3 +263,27 @@ describe('mobile Combobox search', () => {
     expect(onValueChange).toHaveBeenCalledWith('a', expect.anything())
   })
 })
+
+describe('desktop Combobox shows the chosen option', () => {
+  it('writes the chosen option into the field from the first render', () => {
+    render(<Combobox options={['Anna', 'Boris']} value="Anna" label="Master" />)
+
+    expect((screen.getByRole('combobox') as HTMLInputElement).value).toBe(
+      'Anna',
+    )
+  })
+
+  it('follows a value the app changes', () => {
+    const { rerender } = render(
+      <Combobox options={['Anna', 'Boris']} value="Anna" label="Master" />,
+    )
+
+    rerender(
+      <Combobox options={['Anna', 'Boris']} value="Boris" label="Master" />,
+    )
+
+    expect((screen.getByRole('combobox') as HTMLInputElement).value).toBe(
+      'Boris',
+    )
+  })
+})
