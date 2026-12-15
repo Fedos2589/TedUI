@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { Modal } from '../Modal/Modal'
 import { Combobox } from './Combobox'
 
 const trigger = <button aria-label="Pick">Pick</button>
@@ -298,5 +299,31 @@ describe('Combobox across the breakpoint', () => {
       (screen.getByRole('combobox', { name: 'Master' }) as HTMLInputElement)
         .value,
     ).toBe('Lena')
+  })
+})
+
+describe('Combobox inside a Modal on a phone', () => {
+  const phone = () =>
+    (
+      window as unknown as { happyDOM: { setViewport: (v: object) => void } }
+    ).happyDOM.setViewport({ width: 390, height: 844 })
+
+  it('opens a sheet on its own, but no sheet over a dialog', async () => {
+    phone()
+    const alone = render(<Combobox options={['a']} label="Alone" />)
+    await waitFor(() =>
+      expect(screen.getByRole('combobox').getAttribute('aria-haspopup')).toBe(
+        'dialog',
+      ),
+    )
+    alone.unmount()
+
+    render(
+      <Modal isVisible title="Dialog">
+        <Combobox options={['a']} label="Inside" />
+      </Modal>,
+    )
+    const field = await screen.findByRole('combobox', { name: 'Inside' })
+    expect(field.getAttribute('aria-haspopup')).not.toBe('dialog')
   })
 })
