@@ -1,3 +1,5 @@
+@use '../styles/mixins' as *;
+
 .wrapper {
   position: relative;
   width: fit-content;
@@ -92,6 +94,7 @@
   gap: 8px;
   cursor: pointer;
   box-sizing: border-box;
+  @include touch-target;
   transition:
     color 0.2s ease-in-out,
     background-color 0.2s ease-in-out,
@@ -217,6 +220,14 @@
 
   .tab {
     flex-shrink: 0;
+  }
+
+  // The tab's hit area reaches past the list's padding; without this it adds a
+  // vertical scroll. The area is cut at the list's edge there.
+  @media (pointer: coarse) {
+    .list {
+      overflow-y: hidden;
+    }
   }
 }
 

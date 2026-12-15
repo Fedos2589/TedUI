@@ -5,6 +5,11 @@
   justify-content: center;
   gap: 8px;
 
+  // Chips are 28–40px tall: this keeps their 44px areas from overlapping.
+  @media (pointer: coarse) {
+    gap: 12px;
+  }
+
   &[data-align='start'] {
     justify-content: flex-start;
   }

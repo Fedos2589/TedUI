@@ -50,7 +50,13 @@ toggle (the eye is the app's `endIcon`): it is fixed in the app if that is not a
 **Files:** `Switch/Switch.module.scss`, `Modal/Modal.module.scss`, the `Input` password-toggle styles under
 `Input/InputShell/`, their tests and stories. Commit `fix: a 44 px hit area on touch screens (Switch, Modal, Input)`.
 
-#### - [ ] K1c: `TagSelect`, `TabsRounded`, `PhoneNumberField`
+#### - [x] K1c: `TagSelect`, `TabsRounded`, `PhoneNumberField`
+
+Done: chips are `Tag` — the mixin is on clickable `Tag` (on the body of a split tag, so it does not cover its
+remove button); `TagSelect` gap is 12px on coarse pointers. `TabsRounded` tabs got it; in the `scrollable`
+variant the area is cut at the list's edge (≈4px beyond the tab). `PhoneNumberField`'s country chip is a `Button`:
+covered by K1a. **For the app:** small `Tag`s (28px) in any other row with a gap under 16px still have
+overlapping areas (the later one wins) — the app's own rows, not the kit's.
 
 **Files:** `TagSelect/TagSelect.module.scss`, `TabsRounded/styles.module.scss`,
 `PhoneNumberField/PhoneNumberField.module.scss`, tests and stories (`TabsRounded` has no test yet — add one).
