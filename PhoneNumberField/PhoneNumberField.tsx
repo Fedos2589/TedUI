@@ -29,6 +29,9 @@ export interface PhoneNumberFieldProps {
   countries?: CountryOption[]
   label?: ReactNode
   colorScheme?: InputColorScheme
+  // `big` (48px) stands alone; `medium` (40px) is the height of an `Input`, for a form
+  // where the phone sits among other fields and the form must not change height.
+  size?: 'medium' | 'big'
   error?: boolean
   errorText?: ReactNode
   disabled?: boolean
@@ -47,6 +50,7 @@ export const PhoneNumberField = ({
   countries,
   label,
   colorScheme = 'grey',
+  size = 'big',
   error,
   errorText,
   disabled,
@@ -119,7 +123,7 @@ export const PhoneNumberField = ({
       id={id}
       name={name}
       required={required}
-      size="big"
+      size={size}
       colorScheme={colorScheme}
       className={cn(styles.field, className)}
       label={label}
