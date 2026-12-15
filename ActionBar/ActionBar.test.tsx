@@ -67,3 +67,23 @@ test('a flush bar still covers the page edge to edge on mobile', async () => {
   expect(flush).toMatch(/box-shadow:[^;]*-100vw[^;]*100vw/)
   expect(flush).toContain('var(--color-bw-white)')
 })
+
+test('compact: short buttons share a row on mobile and wrap into a column when they do not fit', async () => {
+  const { join } = await import('node:path')
+  const { compile } = await import('sass')
+  render(
+    <ActionBar compact data-testid="bar">
+      <button>Back</button>
+    </ActionBar>,
+  )
+  expect(screen.getByTestId('bar').hasAttribute('data-compact')).toBe(true)
+
+  const css = compile(join(__dirname, 'ActionBar.module.scss')).css
+  const rule = css.match(
+    /@media[^{]*max-width[^{]*\{[\s\S]*?\.bar\[data-compact\]\s*\{([^}]*)\}/,
+  )?.[1]
+  expect(rule).toContain('flex-direction: row')
+  expect(rule).toContain('flex-wrap: wrap')
+  // Without `compact` the default stays a column.
+  expect(css).not.toMatch(/\.bar\s*\{[^}]*flex-wrap/)
+})

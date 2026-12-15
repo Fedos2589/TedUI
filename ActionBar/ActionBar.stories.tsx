@@ -97,3 +97,20 @@ export const TwoActions: Story = {
     </div>
   ),
 }
+
+// A form with fields and two short buttons: one row on a phone, so the keyboard
+// leaves room. A long label (try «Cancel the booking») wraps them into a column.
+export const Compact: Story = {
+  render: () => (
+    <div style={{ maxWidth: 480, padding: '0 16px' }}>
+      <ActionBar row compact flush>
+        <Button variant="ghost" colorScheme="grey" size="large" fullWidth>
+          Back
+        </Button>
+        <Button variant="solid" colorScheme="blue" size="large" fullWidth>
+          Book
+        </Button>
+      </ActionBar>
+    </div>
+  ),
+}

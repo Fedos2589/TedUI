@@ -293,6 +293,11 @@ system (a kit change), don't hard-code one.
   the buttons line up with a page that has its own side padding. Don't override the bar's
   layout or padding with a class. Keep the buttons the same `size`; with `fullWidth` a
   button stretches vertically inside a tall flex column, so keep them in the bar.
+- **A form with fields and two short buttons** (`Back` / `Book`, `Save` / `Cancel`):
+  `<ActionBar row compact flush>` — on mobile the buttons share one row, so the on-screen
+  keyboard leaves room for the content; they wrap into a column when they don't fit.
+  Use it only where there are fields (a keyboard can open) and the labels are a word or
+  two; everywhere else buttons stay stacked.
 - **Primary action on mobile stays reachable**: the main CTA of a step/flow goes in
   `ActionBar` (`fullWidth` buttons), not left below the fold after long content or under
   the keyboard. A hand-rolled `position: sticky; bottom: 0` bar ends up under the keys on

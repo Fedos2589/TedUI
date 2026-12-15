@@ -26,6 +26,21 @@
     }
   }
 
+  // Short labels («Back», «Book») on a screen with fields: one row, so an open
+  // keyboard leaves room for the content. Buttons that don't fit in the row
+  // wrap into the usual column, each full width.
+  &[data-compact] {
+    @include mobile {
+      flex-direction: row;
+      flex-wrap: wrap;
+
+      > * {
+        flex: 1 1 auto;
+        width: auto;
+      }
+    }
+  }
+
   &[data-flush] {
     @include mobile {
       padding-inline: 0;
