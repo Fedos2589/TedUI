@@ -28,6 +28,7 @@ test('touch-target emits the 44px area on coarse pointers only', () => {
 const families: Array<[string, string]> = [
   ['Button', 'Button/Button.module.scss'],
   ['IconButton', 'IconButton/IconButton.module.scss'],
+  ['Switch', 'Switch/Switch.module.scss'],
 ]
 
 test.each(families)(

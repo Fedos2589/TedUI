@@ -42,7 +42,10 @@ country chip 40×22. Eight component families in one session was too much, so it
 **Files:** `styles/mixins.scss`, `Button/Button.module.scss`, `IconButton/IconButton.module.scss`, their
 `*.dom.test.tsx` and stories. Commit `fix: a 44 px hit area on touch screens (Button, IconButton)`.
 
-#### - [ ] K1b: `Switch`, `Modal` close button, `Input` password toggle
+#### - [x] K1b: `Switch`, `Modal` close button, `Input` password toggle
+
+Done: `Switch` got the mixin. The `Modal` cross is an `IconButton`, covered by K1a. The kit has no password
+toggle (the eye is the app's `endIcon`): it is fixed in the app if that is not a kit `IconButton`.
 
 **Files:** `Switch/Switch.module.scss`, `Modal/Modal.module.scss`, the `Input` password-toggle styles under
 `Input/InputShell/`, their tests and stories. Commit `fix: a 44 px hit area on touch screens (Switch, Modal, Input)`.

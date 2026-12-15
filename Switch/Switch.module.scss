@@ -1,3 +1,5 @@
+@use '../styles/mixins' as *;
+
 .wrapper {
   display: flex;
   align-items: center;
@@ -72,6 +74,7 @@
   width: var(--switch-width);
   height: var(--switch-height);
   padding: 2px;
+  @include touch-target;
   border-radius: 9999px;
   background-color: var(--color-grey-200);
   // The off track is a control's border on white: not lighter than grey-400.
