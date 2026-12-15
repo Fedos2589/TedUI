@@ -8,7 +8,8 @@ import styles from './Button.module.scss'
 
 export type ButtonSize = 'small' | 'medium' | 'large'
 // 'nav': a link in a navigation (a row, or a full-width row of a sheet); it has its own
-// colors, so `colorScheme` does nothing. The current page's link carries aria-current="page".
+// colors; a `colorScheme` (not `outline`) recolors its text, e.g. `red` for a row that deletes.
+// The current page's link carries aria-current="page".
 export type ButtonVariant = 'solid' | 'ghost' | 'nav'
 export type ButtonColorScheme =
   | 'black'
@@ -47,7 +48,7 @@ export const Button = ({
   children,
   size = 'medium',
   variant = 'solid',
-  colorScheme = 'black',
+  colorScheme,
   className,
   fullWidth,
   align,
@@ -69,6 +70,14 @@ export const Button = ({
     <a href={href} target={target} rel={rel} />
   ) : undefined
 
+  // A nav row keeps its own grey until a scheme is asked for; `outline` is a box, not a row.
+  const scheme =
+    variant === 'nav'
+      ? colorScheme !== 'outline'
+        ? colorScheme
+        : undefined
+      : (colorScheme ?? 'black')
+
   return (
     <BaseButton
       disabled={disabled}
@@ -82,7 +91,7 @@ export const Button = ({
         styles.button,
         styles[size],
         styles[variant],
-        variant !== 'nav' && styles[colorScheme],
+        scheme && styles[scheme],
         className,
         { [styles.fullWidth]: fullWidth, [styles.loading]: loading },
         align && styles[`align_${align}`],

@@ -74,3 +74,26 @@ describe('Button as a link', () => {
     ).toBe('page')
   })
 })
+
+describe('Button nav', () => {
+  it('takes the color of any scheme it is given, and none by default', () => {
+    render(
+      <>
+        <Button variant="nav">Edit</Button>
+        <Button variant="nav" colorScheme="red">
+          Delete
+        </Button>
+        <Button variant="nav" colorScheme="blue">
+          Open
+        </Button>
+      </>,
+    )
+
+    const classes = (name: string) =>
+      screen.getByRole('button', { name }).classList
+    expect(classes('Edit').contains(styles.black)).toBe(false)
+    expect(classes('Edit').contains(styles.red)).toBe(false)
+    expect(classes('Delete').contains(styles.red)).toBe(true)
+    expect(classes('Open').contains(styles.blue)).toBe(true)
+  })
+})
