@@ -51,6 +51,8 @@ export function ComboboxMobile<Value>({
   getItemKey,
   mobileLabel,
   searchPlaceholder,
+  searchThreshold = 7,
+  options,
   trigger,
   open,
   setOpen,
@@ -123,7 +125,7 @@ export function ComboboxMobile<Value>({
           {/* A read-only combobox is a plain select — there is nothing to type,
               so the modal shows just the list (desktop already honours this via
               the trigger's own readOnly). */}
-          {!readOnly && (
+          {!readOnly && options.length > searchThreshold && (
             <Input
               size="small"
               colorScheme="grey"
@@ -141,7 +143,8 @@ export function ComboboxMobile<Value>({
           <BaseCombobox.List
             className={cn(
               styles.mobileList,
-              readOnly && styles.mobileListNoSearch,
+              (readOnly || options.length <= searchThreshold) &&
+                styles.mobileListNoSearch,
             )}
           >
             {(option: Value, index: number) => (

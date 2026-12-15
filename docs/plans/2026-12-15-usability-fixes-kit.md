@@ -80,7 +80,7 @@ Also the neighbour-gap list for the app. Commit `fix: a 44 px hit area on touch 
 **Check:** tests for `month` rendering and the hint's variant; axe stories green. Commit
 `feat(SlotPicker): month labels and a visible scroll`.
 
-### - [ ] K3: chosen chips look chosen; the combobox search starts empty
+### - [x] K3: chosen chips look chosen; the combobox search starts empty
 
 `first-booking:04.2` (weekday chips: «вт» looks chosen when none is), `book:02.1` (the search opens with the
 chosen option typed in).

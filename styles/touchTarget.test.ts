@@ -103,3 +103,14 @@ test('NavMobileHeader left-aligned back button anchors its own tap area', () => 
   const rules = coarseRules(css('NavMobileHeader/styles.module.scss'))
   expect(rules).toMatch(/\.alignLeft \.backButton \{[^}]*position: relative/)
 })
+
+// A tap leaves :hover stuck on a touch screen — an unselected chip then looks chosen
+test('Tag hover colours apply only where there is a hover', () => {
+  const out = css('Tag/Tag.module.scss')
+  const outsideHoverMedia = out.replace(
+    /@media \(hover: hover\) \{[\s\S]*?\n\}/g,
+    '',
+  )
+  expect(out).toMatch(/@media \(hover: hover\)/)
+  expect(outsideHoverMedia).not.toMatch(/:hover/)
+})

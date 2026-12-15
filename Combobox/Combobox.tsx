@@ -14,6 +14,18 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
   const isMobile = props.forceMobile ?? viewportIsMobile
   const [open, setOpen] = useState(false)
   const [resetKey, setResetKey] = useState(0)
+  // Uncontrolled mobile search still needs a reset on open, so the root's input is ours then
+  const [ownInput, setOwnInput] = useState('')
+  const inputValue = props.inputValue ?? (isMobile ? ownInput : undefined)
+  const onInputValueChange = (next: string) => {
+    setOwnInput(next)
+    props.onInputValueChange?.(next)
+  }
+  // The sheet's search opens empty: the chosen option is marked in the list, not typed in
+  const setSheetOpen = (next: boolean) => {
+    if (next && isMobile) onInputValueChange('')
+    setOpen(next)
+  }
 
   // The mobile modal has always been controlled; `openOnFocus` needs control on
   // desktop too. Everyone else stays uncontrolled, so their behaviour is
@@ -53,18 +65,23 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
       key={resetKey}
       items={props.options}
       value={props.value}
-      inputValue={props.inputValue}
+      inputValue={inputValue}
       onValueChange={props.onValueChange}
-      onInputValueChange={props.onInputValueChange}
+      onInputValueChange={onInputValueChange}
       itemToStringLabel={props.itemToStringLabel}
       isItemEqualToValue={props.isItemEqualToValue}
       filter={props.filter}
       disabled={props.disabled}
       open={isOpenControlled ? resolvedOpen : undefined}
-      onOpenChange={isOpenControlled ? setOpen : undefined}
+      onOpenChange={isOpenControlled ? setSheetOpen : undefined}
     >
       {isMobile ? (
-        <ComboboxMobile {...childProps} open={open} setOpen={setOpen} />
+        <ComboboxMobile
+          {...childProps}
+          inputValue={inputValue}
+          open={open}
+          setOpen={setSheetOpen}
+        />
       ) : (
         <ComboboxDesktop {...childProps} setOpen={setOpen} />
       )}

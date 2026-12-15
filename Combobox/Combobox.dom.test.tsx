@@ -134,6 +134,8 @@ describe.each([
         label="Pick"
         isItemDisabled={isItemDisabled}
         onValueChange={onValueChange}
+        // the keyboard test below drives the list through the search field
+        searchThreshold={0}
         {...extra}
       />,
     )
@@ -174,5 +176,57 @@ describe.each([
     fireEvent.keyDown(input, { key: 'Enter' })
 
     expect(onValueChange).not.toHaveBeenCalledWith('Vika', expect.anything())
+  })
+})
+
+describe('mobile Combobox search', () => {
+  const many = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
+
+  it('opens empty even when an option is already chosen', async () => {
+    const onInputValueChange = vi.fn()
+    render(
+      <Combobox
+        options={many}
+        forceMobile
+        label="Pick"
+        value="c"
+        inputValue="c"
+        onInputValueChange={onInputValueChange}
+      />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(onInputValueChange).toHaveBeenCalledWith('')
+  })
+
+  it('has no search for 7 options or fewer', async () => {
+    render(<Combobox options={many.slice(0, 7)} forceMobile label="Pick" />)
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(
+      screen.queryByPlaceholderText('common.placeholder.search'),
+    ).toBeNull()
+    expect(screen.getAllByRole('option').length).toBe(7)
+  })
+
+  it('has a search for 8 options, and `searchThreshold` moves the line', async () => {
+    const { unmount } = render(
+      <Combobox options={many} forceMobile label="Pick" />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(
+      screen.getByPlaceholderText('common.placeholder.search'),
+    ).toBeTruthy()
+    unmount()
+
+    render(
+      <Combobox options={many} forceMobile label="Pick" searchThreshold={8} />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(
+      screen.queryByPlaceholderText('common.placeholder.search'),
+    ).toBeNull()
   })
 })

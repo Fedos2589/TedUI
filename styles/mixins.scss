@@ -80,7 +80,11 @@ $thin-scrollbar-width: 6px;
   }
 }
 
-@mixin fadeLeft($start-color: rgba(255, 255, 255, 0), $end-color: #ffffff, $width: 40px) {
+@mixin fadeLeft(
+  $start-color: rgba(255, 255, 255, 0),
+  $end-color: #ffffff,
+  $width: 40px
+) {
   position: relative;
 
   &::before {
@@ -95,7 +99,11 @@ $thin-scrollbar-width: 6px;
   }
 }
 
-@mixin fadeRight($start-color: rgba(255, 255, 255, 0), $end-color: #ffffff, $width: 40px) {
+@mixin fadeRight(
+  $start-color: rgba(255, 255, 255, 0),
+  $end-color: #ffffff,
+  $width: 40px
+) {
   position: relative;
 
   &::after {
