@@ -14,9 +14,9 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
   const isMobile = props.forceMobile ?? viewportIsMobile
   const [open, setOpen] = useState(false)
   const [resetKey, setResetKey] = useState(0)
-  // Uncontrolled mobile search still needs a reset on open, so the root's input is ours then
+  // The sheet's search needs a reset on open, so without an `inputValue` prop the root's input is ours
   const [ownInput, setOwnInput] = useState('')
-  const inputValue = props.inputValue ?? (isMobile ? ownInput : undefined)
+  const inputValue = props.inputValue ?? ownInput
   const onInputValueChange = (next: string) => {
     setOwnInput(next)
     props.onInputValueChange?.(next)
@@ -35,7 +35,7 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
   // A suggestions-style combobox has nothing to say when the list is empty, so
   // don't open an empty popup — base-ui would render the "no options" message
   // over the field. Selects that do want that message stay uncontrolled and are
-  // unaffected. The mobile modal keeps opening: its search field is the way in.
+  // unaffected. The mobile modal keeps opening: it is where the list is shown.
   const resolvedOpen =
     isMobile || props.trigger ? open : open && props.options.length > 0
 

@@ -103,12 +103,25 @@ describe('SlotPicker', () => {
     const described = screen
       .getByRole('radio', { name: /Wed/ })
       .getAttribute('aria-describedby')
-    expect(document.getElementById(described ?? '')?.textContent).toBe('Feb')
+    const month = document.getElementById(described ?? '')
+    expect(month?.textContent).toBe('Feb')
+    expect(month?.getAttribute('aria-hidden')).toBe('true')
     expect(
       screen
         .getByRole('radio', { name: /Tue/ })
         .getAttribute('aria-describedby'),
     ).toBeNull()
+  })
+
+  it('builds month ids that survive a day id with spaces', () => {
+    setup({
+      days: [{ id: 'a b', weekday: 'Mon', number: '1', month: 'Jan' }],
+      day: 'a b',
+    })
+    const id = screen
+      .getByRole('radio', { name: /Mon/ })
+      .getAttribute('aria-describedby')
+    expect(id).not.toMatch(/\s/)
   })
 
   it('sets a time hint in t4 or larger, never t6', () => {

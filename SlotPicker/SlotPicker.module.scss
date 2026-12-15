@@ -18,31 +18,25 @@
     display: none;
   }
 
-  // A fade on the edge that hides more days, so the row reads as scrollable
-  &[data-fade-end] {
-    mask-image: linear-gradient(
-      to right,
-      var(--color-bw-black) calc(100% - 32px),
-      transparent
-    );
-  }
+  // A fade on the edge that hides more days, so the row reads as scrollable.
+  // `scroll-padding` keeps a day that gets focus out of the fade, ring and fill intact.
+  --fade-start: 0px;
+  --fade-end: 0px;
+  scroll-padding-inline: 32px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--color-bw-black) var(--fade-start),
+    var(--color-bw-black) calc(100% - var(--fade-end)),
+    transparent
+  );
 
   &[data-fade-start] {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      var(--color-bw-black) 32px
-    );
+    --fade-start: 32px;
   }
 
-  &[data-fade-start][data-fade-end] {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      var(--color-bw-black) 32px,
-      var(--color-bw-black) calc(100% - 32px),
-      transparent
-    );
+  &[data-fade-end] {
+    --fade-end: 32px;
   }
 }
 
@@ -56,7 +50,7 @@
 
 .month {
   // Always one line tall, so days without a month line up with those that have one
-  min-height: 18px;
+  min-height: 1lh;
 }
 
 .day,

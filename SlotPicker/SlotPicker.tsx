@@ -108,7 +108,7 @@ const SlotList = ({
 type Overflow = { start: boolean; end: boolean }
 
 // Which edges of the day row hide more days: the fade shows only there
-const useOverflow = () => {
+const useOverflow = (daysCount: number) => {
   const ref = useRef<HTMLDivElement>(null)
   const [overflow, setOverflow] = useState<Overflow>({
     start: false,
@@ -125,11 +125,17 @@ const useOverflow = () => {
       prev.start === next.start && prev.end === next.end ? prev : next,
     )
   }, [])
+  // Watching the row itself covers the window resizing, a sheet or sidebar changing its
+  // width, fonts loading and the days being replaced
   useEffect(() => {
+    const el = ref.current
+    if (!el) return
     update()
-    window.addEventListener('resize', update)
-    return () => window.removeEventListener('resize', update)
-  }, [update])
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [update, daysCount])
   return { ref, overflow, update }
 }
 
@@ -147,7 +153,7 @@ export const SlotPicker = ({
   className,
 }: SlotPickerProps) => {
   const dayStop = tabStopId(days, day)
-  const { ref: daysRef, overflow, update } = useOverflow()
+  const { ref: daysRef, overflow, update } = useOverflow(days.length)
   const monthIdPrefix = useId()
   // Days without a month keep an empty line, so every button in the row sits at one height
   const hasMonths = days.some((d) => d.month)
@@ -165,14 +171,16 @@ export const SlotPicker = ({
         onScroll={update}
         onKeyDown={moveWithArrows}
       >
-        {days.map((d) => (
+        {days.map((d, i) => (
           <div key={d.id} className={styles.cell}>
             {hasMonths && (
               <Typography
                 variant="t4"
                 color="grey-500"
                 component="span"
-                id={d.month ? `${monthIdPrefix}${d.id}` : undefined}
+                // read once, as the day's description; aria-hidden still lets describedby use it
+                aria-hidden
+                id={d.month ? `${monthIdPrefix}-${i}` : undefined}
                 className={styles.month}
               >
                 {d.month}
@@ -182,7 +190,7 @@ export const SlotPicker = ({
               type="button"
               role="radio"
               aria-checked={d.id === day}
-              aria-describedby={d.month ? `${monthIdPrefix}${d.id}` : undefined}
+              aria-describedby={d.month ? `${monthIdPrefix}-${i}` : undefined}
               tabIndex={d.id === dayStop ? 0 : -1}
               data-selected={d.id === day ? '' : undefined}
               data-empty={d.empty ? '' : undefined}

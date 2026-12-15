@@ -77,6 +77,8 @@ Also the neighbour-gap list for the app. Commit `fix: a 44 px hit area on touch 
 - An `empty` day reads as «no time» and not «switched off»: grey-500 text on white (contrast ≥ 4.5:1), the
   selected empty day keeps the selected look.
 
+**Not done:** «the last visible day is cut by half» (CSS cannot promise it); only the fade at the scrolling edge.
+
 **Check:** tests for `month` rendering and the hint's variant; axe stories green. Commit
 `feat(SlotPicker): month labels and a visible scroll`.
 

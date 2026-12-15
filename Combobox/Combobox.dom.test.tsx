@@ -134,8 +134,6 @@ describe.each([
         label="Pick"
         isItemDisabled={isItemDisabled}
         onValueChange={onValueChange}
-        // the keyboard test below drives the list through the search field
-        searchThreshold={0}
         {...extra}
       />,
     )
@@ -228,5 +226,40 @@ describe('mobile Combobox search', () => {
     expect(
       screen.queryByPlaceholderText('common.placeholder.search'),
     ).toBeNull()
+  })
+
+  it('keeps the search when the app filters on its server (filter={null})', async () => {
+    render(
+      <Combobox
+        options={['a', 'b', 'c']}
+        filter={null}
+        forceMobile
+        label="Pick"
+      />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(
+      screen.getByPlaceholderText('common.placeholder.search'),
+    ).toBeTruthy()
+  })
+
+  it('without a search field the list still takes arrows and Enter', async () => {
+    const onValueChange = vi.fn()
+    render(
+      <Combobox
+        options={['a', 'b', 'c']}
+        forceMobile
+        label="Pick"
+        onValueChange={onValueChange}
+      />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    const inputs = screen.getAllByRole('combobox')
+    const input = inputs[inputs.length - 1]
+    fireEvent.keyDown(input, { key: 'ArrowDown' })
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(onValueChange).toHaveBeenCalledWith('a', expect.anything())
   })
 })
