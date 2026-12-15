@@ -183,6 +183,15 @@
   }
 }
 
+// A destructive row of a menu: the same row, the red of the other red buttons.
+.navRed {
+  color: var(--color-red-300);
+
+  &[data-disabled] {
+    color: var(--color-grey-300);
+  }
+}
+
 .grey {
   &.solid {
     background: var(--btn-grey-bg);

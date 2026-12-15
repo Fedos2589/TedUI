@@ -8,7 +8,7 @@ import styles from './Button.module.scss'
 
 export type ButtonSize = 'small' | 'medium' | 'large'
 // 'nav': a link in a navigation (a row, or a full-width row of a sheet); it has its own
-// colors, so `colorScheme` does nothing. The current page's link carries aria-current="page".
+// colors, so `colorScheme` does nothing but `red`, which makes a destructive row red. The current page's link carries aria-current="page".
 export type ButtonVariant = 'solid' | 'ghost' | 'nav'
 export type ButtonColorScheme =
   | 'black'
@@ -82,7 +82,9 @@ export const Button = ({
         styles.button,
         styles[size],
         styles[variant],
-        variant !== 'nav' && styles[colorScheme],
+        variant === 'nav'
+          ? colorScheme === 'red' && styles.navRed
+          : styles[colorScheme],
         className,
         { [styles.fullWidth]: fullWidth, [styles.loading]: loading },
         align && styles[`align_${align}`],

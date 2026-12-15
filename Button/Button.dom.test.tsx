@@ -74,3 +74,27 @@ describe('Button as a link', () => {
     ).toBe('page')
   })
 })
+
+describe('Button nav', () => {
+  it('turns red for a destructive row, and only when asked', () => {
+    render(
+      <>
+        <Button variant="nav">Edit</Button>
+        <Button variant="nav" colorScheme="red">
+          Delete
+        </Button>
+      </>,
+    )
+
+    expect(
+      screen
+        .getByRole('button', { name: 'Edit' })
+        .classList.contains(styles.navRed),
+    ).toBe(false)
+    expect(
+      screen
+        .getByRole('button', { name: 'Delete' })
+        .classList.contains(styles.navRed),
+    ).toBe(true)
+  })
+})
