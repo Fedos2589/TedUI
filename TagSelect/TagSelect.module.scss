@@ -13,6 +13,11 @@
   &[data-align='start'] {
     justify-content: flex-start;
   }
+
+  // Beats the touch gap above by specificity, not by the order of stylesheets.
+  &[data-dense] {
+    gap: 8px;
+  }
 }
 
 .disabled {

@@ -11,6 +11,28 @@ const options = [
 ]
 
 describe('TagSelect', () => {
+  it('marks a dense row, and only when asked', () => {
+    const { rerender } = render(
+      <TagSelect
+        options={options}
+        value={[]}
+        onChange={vi.fn()}
+        aria-label="g"
+      />,
+    )
+    expect(screen.getByRole('group').hasAttribute('data-dense')).toBe(false)
+    rerender(
+      <TagSelect
+        options={options}
+        value={[]}
+        onChange={vi.fn()}
+        dense
+        aria-label="g"
+      />,
+    )
+    expect(screen.getByRole('group').hasAttribute('data-dense')).toBe(true)
+  })
+
   it('centres the chips by default and starts them at the left on request', () => {
     const { rerender } = render(
       <TagSelect

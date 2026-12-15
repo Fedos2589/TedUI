@@ -19,6 +19,8 @@ export interface TagSelectProps<V extends string | number = number> {
   size?: TagSize
   /** Where a row of chips starts when it doesn't fill the width. */
   align?: 'center' | 'start'
+  /** A tighter gap (8px, also on touch screens), for a row that must fit one line, e.g. seven weekdays on a phone. */
+  dense?: boolean
   className?: string
   'aria-label'?: string
   'aria-labelledby'?: string
@@ -32,6 +34,7 @@ export const TagSelect = <V extends string | number = number>({
   colorScheme = 'blue',
   size = 'medium',
   align = 'center',
+  dense,
   className,
   ...props
 }: TagSelectProps<V>) => {
@@ -51,6 +54,7 @@ export const TagSelect = <V extends string | number = number>({
     <div
       role="group"
       data-align={align}
+      data-dense={dense || undefined}
       className={cn(styles.root, className)}
       {...props}
     >
