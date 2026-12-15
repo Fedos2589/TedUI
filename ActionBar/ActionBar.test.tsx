@@ -84,6 +84,12 @@ test('compact: short buttons share a row on mobile and wrap into a column when t
   )?.[1]
   expect(rule).toContain('flex-direction: row')
   expect(rule).toContain('flex-wrap: wrap')
+  // Halves, not content widths; a label wider than its half wraps the bar.
+  const child = css.match(
+    /@media[^{]*max-width[^{]*\{[\s\S]*?\.bar\[data-compact\] > \* \{([^}]*)\}/,
+  )?.[1]
+  expect(child).toMatch(/flex:\s*1 1 calc\(50% - /)
+  expect(child).toContain('min-width: max-content')
   // Without `compact` the default stays a column.
   expect(css).not.toMatch(/\.bar\s*\{[^}]*flex-wrap/)
 })

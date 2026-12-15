@@ -34,8 +34,11 @@
       flex-direction: row;
       flex-wrap: wrap;
 
+      // Two equal halves; a label wider than its half doesn't fit, and the
+      // buttons wrap into the column.
       > * {
-        flex: 1 1 auto;
+        flex: 1 1 calc(50% - var(--spacing-4));
+        min-width: max-content;
         width: auto;
       }
     }
