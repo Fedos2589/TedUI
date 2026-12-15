@@ -1,6 +1,7 @@
 'use client'
 
 import cn from 'classnames'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Typography } from '../Typography'
 import { moveWithArrows, tabStopId } from './radioNavigation'
 import styles from './SlotPicker.module.scss'
@@ -10,6 +11,8 @@ export interface SlotPickerDay {
   weekday: string
   number: string
   today?: boolean
+  // Ready text for the month, shown above the day: set it on the first day shown and on the 1st
+  month?: string
   // Dimmed, still selectable: the list below then shows `emptyText`
   empty?: boolean
   // Only read with `keepHeight`, for the days that are not selected
@@ -89,7 +92,7 @@ const SlotList = ({
           </Typography>
           {s.hint && (
             <Typography
-              variant="t6"
+              variant="t4"
               component="span"
               className={cn(styles.text, styles.hint)}
             >
@@ -100,6 +103,40 @@ const SlotList = ({
       ))}
     </div>
   )
+}
+
+type Overflow = { start: boolean; end: boolean }
+
+// Which edges of the day row hide more days: the fade shows only there
+const useOverflow = (daysCount: number) => {
+  const ref = useRef<HTMLDivElement>(null)
+  const [overflow, setOverflow] = useState<Overflow>({
+    start: false,
+    end: false,
+  })
+  const update = useCallback(() => {
+    const el = ref.current
+    if (!el) return
+    const next = {
+      start: el.scrollLeft > 1,
+      end: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
+    }
+    setOverflow((prev) =>
+      prev.start === next.start && prev.end === next.end ? prev : next,
+    )
+  }, [])
+  // Watching the row itself covers the window resizing, a sheet or sidebar changing its
+  // width, fonts loading and the days being replaced
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    update()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [update, daysCount])
+  return { ref, overflow, update }
 }
 
 export const SlotPicker = ({
@@ -116,36 +153,63 @@ export const SlotPicker = ({
   className,
 }: SlotPickerProps) => {
   const dayStop = tabStopId(days, day)
+  const { ref: daysRef, overflow, update } = useOverflow(days.length)
+  const monthIdPrefix = useId()
+  // Days without a month keep an empty line, so every button in the row sits at one height
+  const hasMonths = days.some((d) => d.month)
 
   return (
     <div className={cn(styles.root, className)}>
       {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- focus lives on the radios inside; the group only catches their bubbling keys */}
       <div
         role="radiogroup"
+        ref={daysRef}
         aria-label={daysLabel}
         className={styles.days}
+        data-fade-start={overflow.start ? '' : undefined}
+        data-fade-end={overflow.end ? '' : undefined}
+        onScroll={update}
         onKeyDown={moveWithArrows}
       >
-        {days.map((d) => (
-          <button
-            key={d.id}
-            type="button"
-            role="radio"
-            aria-checked={d.id === day}
-            tabIndex={d.id === dayStop ? 0 : -1}
-            data-selected={d.id === day ? '' : undefined}
-            data-empty={d.empty ? '' : undefined}
-            data-today={d.today ? '' : undefined}
-            className={styles.day}
-            onClick={() => onDayChange(d.id)}
-          >
-            <Typography variant="t6" component="span" className={styles.text}>
-              {d.weekday}
-            </Typography>
-            <Typography variant="bh5" component="span" className={styles.text}>
-              {d.number}
-            </Typography>
-          </button>
+        {days.map((d, i) => (
+          <div key={d.id} className={styles.cell}>
+            {hasMonths && (
+              <Typography
+                variant="t4"
+                color="grey-500"
+                component="span"
+                // read once, as the day's description; aria-hidden still lets describedby use it
+                aria-hidden
+                id={d.month ? `${monthIdPrefix}-${i}` : undefined}
+                className={styles.month}
+              >
+                {d.month}
+              </Typography>
+            )}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={d.id === day}
+              aria-describedby={d.month ? `${monthIdPrefix}-${i}` : undefined}
+              tabIndex={d.id === dayStop ? 0 : -1}
+              data-selected={d.id === day ? '' : undefined}
+              data-empty={d.empty ? '' : undefined}
+              data-today={d.today ? '' : undefined}
+              className={styles.day}
+              onClick={() => onDayChange(d.id)}
+            >
+              <Typography variant="t6" component="span" className={styles.text}>
+                {d.weekday}
+              </Typography>
+              <Typography
+                variant="bh5"
+                component="span"
+                className={styles.text}
+              >
+                {d.number}
+              </Typography>
+            </button>
+          </div>
         ))}
       </div>
       {keepHeight ? (

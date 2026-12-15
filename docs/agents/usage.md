@@ -134,6 +134,15 @@ they blur themselves on pointer release, so without it focus is lost on close.
 unselectable by click and keyboard (desktop and the mobile sheet). The kit doesn't say
 _why_ — do that with `renderItem` (a hint line under the option).
 
+## Combobox on a phone: the sheet's search
+
+- The mobile sheet **resets `inputValue` to `''` every time it opens**: the search starts
+  empty and the chosen option is marked in the list. Free text typed into a combobox with no
+  chosen `value` is cleared too.
+- With **7 options or fewer** (`searchThreshold`) the sheet has no search field, only the list.
+  With `filter={null}` (you filter on a server) the field is always there: the length of your
+  list follows what is typed, so it must not decide.
+
 ## PhoneNumberField: matching the form around it
 
 `colorScheme` (the `Input`'s: `grey` default, `white`, …) goes to its input — pass `white` when the

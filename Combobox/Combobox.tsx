@@ -14,6 +14,18 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
   const isMobile = props.forceMobile ?? viewportIsMobile
   const [open, setOpen] = useState(false)
   const [resetKey, setResetKey] = useState(0)
+  // The sheet's search needs a reset on open, so without an `inputValue` prop the root's input is ours
+  const [ownInput, setOwnInput] = useState('')
+  const inputValue = props.inputValue ?? ownInput
+  const onInputValueChange = (next: string) => {
+    setOwnInput(next)
+    props.onInputValueChange?.(next)
+  }
+  // The sheet's search opens empty: the chosen option is marked in the list, not typed in
+  const setSheetOpen = (next: boolean) => {
+    if (next && isMobile) onInputValueChange('')
+    setOpen(next)
+  }
 
   // The mobile modal has always been controlled; `openOnFocus` needs control on
   // desktop too. Everyone else stays uncontrolled, so their behaviour is
@@ -23,7 +35,7 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
   // A suggestions-style combobox has nothing to say when the list is empty, so
   // don't open an empty popup — base-ui would render the "no options" message
   // over the field. Selects that do want that message stay uncontrolled and are
-  // unaffected. The mobile modal keeps opening: its search field is the way in.
+  // unaffected. The mobile modal keeps opening: it is where the list is shown.
   const resolvedOpen =
     isMobile || props.trigger ? open : open && props.options.length > 0
 
@@ -53,18 +65,23 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
       key={resetKey}
       items={props.options}
       value={props.value}
-      inputValue={props.inputValue}
+      inputValue={inputValue}
       onValueChange={props.onValueChange}
-      onInputValueChange={props.onInputValueChange}
+      onInputValueChange={onInputValueChange}
       itemToStringLabel={props.itemToStringLabel}
       isItemEqualToValue={props.isItemEqualToValue}
       filter={props.filter}
       disabled={props.disabled}
       open={isOpenControlled ? resolvedOpen : undefined}
-      onOpenChange={isOpenControlled ? setOpen : undefined}
+      onOpenChange={isOpenControlled ? setSheetOpen : undefined}
     >
       {isMobile ? (
-        <ComboboxMobile {...childProps} open={open} setOpen={setOpen} />
+        <ComboboxMobile
+          {...childProps}
+          inputValue={inputValue}
+          open={open}
+          setOpen={setSheetOpen}
+        />
       ) : (
         <ComboboxDesktop {...childProps} setOpen={setOpen} />
       )}

@@ -90,6 +90,8 @@ export interface ComboboxProps<Value = string> {
   hideTrigger?: boolean
   mobileLabel?: string
   searchPlaceholder?: string
+  // The mobile sheet has no search field when it lists this many options or fewer
+  searchThreshold?: number
   /**
    * Use this element as the control the popup hangs off instead of the built-in
    * Input — for a combobox embedded in another control (e.g. the country prefix

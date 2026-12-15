@@ -163,8 +163,10 @@
   background-color: var(--color-blue-50);
   color: var(--color-blue-300);
 
-  &:not(.selected):hover {
-    background-color: var(--color-blue-100);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-blue-100);
+    }
   }
 
   &:not(.selected):active {
@@ -176,8 +178,10 @@
   background-color: var(--color-grey-100);
   color: var(--color-grey-500);
 
-  &:not(.selected):hover {
-    background-color: var(--color-grey-200);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-grey-200);
+    }
   }
 
   &:not(.selected):active {
@@ -190,8 +194,10 @@
   background-color: var(--color-emerald-50);
   color: var(--color-emerald-400);
 
-  &:not(.selected):hover {
-    background-color: var(--color-emerald-100);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-emerald-100);
+    }
   }
 
   &:not(.selected):active {
@@ -203,8 +209,10 @@
   background-color: var(--color-orange-50);
   color: var(--color-orange-300);
 
-  &:not(.selected):hover {
-    background-color: var(--color-orange-100);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-orange-100);
+    }
   }
 
   &:not(.selected):active {
@@ -216,8 +224,10 @@
   background-color: var(--color-red-50);
   color: var(--color-red-400);
 
-  &:not(.selected):hover {
-    background-color: var(--color-red-100);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-red-100);
+    }
   }
 
   &:not(.selected):active {
@@ -234,8 +244,10 @@
   border-color: var(--color-blue-100);
   color: var(--color-blue-300);
 
-  &:not(.selected):hover {
-    background-color: var(--color-blue-50);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-blue-50);
+    }
   }
 
   &:not(.selected):active {
@@ -248,8 +260,10 @@
   border-color: var(--color-grey-100);
   color: var(--color-grey-500);
 
-  &:not(.selected):hover {
-    background-color: var(--color-grey-100);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-grey-100);
+    }
   }
 
   &:not(.selected):active {
@@ -263,8 +277,10 @@
   border-color: var(--color-emerald-100);
   color: var(--color-emerald-400);
 
-  &:not(.selected):hover {
-    background-color: var(--color-emerald-50);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-emerald-50);
+    }
   }
 
   &:not(.selected):active {
@@ -277,8 +293,10 @@
   border-color: var(--color-orange-100);
   color: var(--color-orange-300);
 
-  &:not(.selected):hover {
-    background-color: var(--color-orange-50);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-orange-50);
+    }
   }
 
   &:not(.selected):active {
@@ -291,8 +309,10 @@
   border-color: var(--color-red-100);
   color: var(--color-red-400);
 
-  &:not(.selected):hover {
-    background-color: var(--color-red-50);
+  @media (hover: hover) {
+    &:not(.selected):hover {
+      background-color: var(--color-red-50);
+    }
   }
 
   &:not(.selected):active {

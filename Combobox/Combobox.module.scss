@@ -212,3 +212,16 @@
 .inlineSuggestion {
   cursor: pointer;
 }
+
+// A focusable input nobody sees: keyboard users reach the list through it
+.mobileKeyInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}

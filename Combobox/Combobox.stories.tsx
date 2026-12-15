@@ -657,3 +657,17 @@ export const DisabledItems: Story = {
     />
   ),
 }
+
+// 5 options: the sheet is just the list (no search); `searchThreshold` moves that line
+export const MobileShortList: Story = {
+  render: () => (
+    <div style={{ width: '343px' }}>
+      <Combobox
+        forceMobile
+        options={countries.slice(0, 5)}
+        placeholder="Select a country..."
+        mobileLabel="Select country"
+      />
+    </div>
+  ),
+}

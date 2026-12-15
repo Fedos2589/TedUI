@@ -176,3 +176,90 @@ describe.each([
     expect(onValueChange).not.toHaveBeenCalledWith('Vika', expect.anything())
   })
 })
+
+describe('mobile Combobox search', () => {
+  const many = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
+
+  it('opens empty even when an option is already chosen', async () => {
+    const onInputValueChange = vi.fn()
+    render(
+      <Combobox
+        options={many}
+        forceMobile
+        label="Pick"
+        value="c"
+        inputValue="c"
+        onInputValueChange={onInputValueChange}
+      />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(onInputValueChange).toHaveBeenCalledWith('')
+  })
+
+  it('has no search for 7 options or fewer', async () => {
+    render(<Combobox options={many.slice(0, 7)} forceMobile label="Pick" />)
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(
+      screen.queryByPlaceholderText('common.placeholder.search'),
+    ).toBeNull()
+    expect(screen.getAllByRole('option').length).toBe(7)
+  })
+
+  it('has a search for 8 options, and `searchThreshold` moves the line', async () => {
+    const { unmount } = render(
+      <Combobox options={many} forceMobile label="Pick" />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(
+      screen.getByPlaceholderText('common.placeholder.search'),
+    ).toBeTruthy()
+    unmount()
+
+    render(
+      <Combobox options={many} forceMobile label="Pick" searchThreshold={8} />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(
+      screen.queryByPlaceholderText('common.placeholder.search'),
+    ).toBeNull()
+  })
+
+  it('keeps the search when the app filters on its server (filter={null})', async () => {
+    render(
+      <Combobox
+        options={['a', 'b', 'c']}
+        filter={null}
+        forceMobile
+        label="Pick"
+      />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    expect(
+      screen.getByPlaceholderText('common.placeholder.search'),
+    ).toBeTruthy()
+  })
+
+  it('without a search field the list still takes arrows and Enter', async () => {
+    const onValueChange = vi.fn()
+    render(
+      <Combobox
+        options={['a', 'b', 'c']}
+        forceMobile
+        label="Pick"
+        onValueChange={onValueChange}
+      />,
+    )
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Enter' })
+    await screen.findByRole('dialog')
+    const inputs = screen.getAllByRole('combobox')
+    const input = inputs[inputs.length - 1]
+    fireEvent.keyDown(input, { key: 'ArrowDown' })
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(onValueChange).toHaveBeenCalledWith('a', expect.anything())
+  })
+})

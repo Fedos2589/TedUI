@@ -17,6 +17,40 @@
   &::-webkit-scrollbar {
     display: none;
   }
+
+  // A fade on the edge that hides more days, so the row reads as scrollable.
+  // `scroll-padding` keeps a day that gets focus out of the fade, ring and fill intact.
+  --fade-start: 0px;
+  --fade-end: 0px;
+  scroll-padding-inline: 32px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--color-bw-black) var(--fade-start),
+    var(--color-bw-black) calc(100% - var(--fade-end)),
+    transparent
+  );
+
+  &[data-fade-start] {
+    --fade-start: 32px;
+  }
+
+  &[data-fade-end] {
+    --fade-end: 32px;
+  }
+}
+
+.cell {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 4px;
+  scroll-snap-align: start;
+}
+
+.month {
+  // Always one line tall, so days without a month line up with those that have one
+  min-height: 1lh;
 }
 
 .day,
@@ -57,10 +91,13 @@
   gap: 4px;
   min-width: 56px;
   padding: 8px;
-  scroll-snap-align: start;
+  color: var(--color-bw-black);
 
+  // A day with no time reads as «nothing here», not «switched off»: still readable
+  // (grey-500 on white), with a quieter border
   &[data-empty]:not([data-selected]) {
-    opacity: 0.5;
+    border-color: var(--color-grey-200);
+    color: var(--color-grey-500);
   }
 
   // Today is marked by an underline, so it reads without colour
