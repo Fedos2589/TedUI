@@ -20,26 +20,38 @@ Findings ids (`book:01.4` …) are rows of `~/work/BookedUp-front/docs/usability
 
 ---
 
-### - [ ] K1: a 44 px hit area on touch screens
+### K1: a 44 px hit area on touch screens — split into K1a–K1c
 
 Seen in every flow: the password eye 20×20, a sheet's cross 24×24, `Switch` 44×26 / 36×22, `Button` `small`
 (32) and `medium` (40), `IconButton` 20–24, `TagSelect` chips and `TabsRounded` items 32, `PhoneNumberField`'s
-country chip 40×22.
+country chip 40×22. Eight component families in one session was too much, so it is three tasks; K1a first
+(it creates the mixin the others use). Rules for all three:
 
-**Files:** `styles/` (a new mixin `touch-target`), `Button/Button.module.scss`, `IconButton/*.module.scss`,
-`Switch/Switch.module.scss`, `Modal/*.module.scss` (the close button), `Input/*.module.scss` (the password
-toggle), `TagSelect/*.module.scss`, `TabsRounded/*.module.scss`, `PhoneNumberField/*.module.scss`; one DOM test
-per component family and the stories that show them.
-
-- Mixin: under `@media (pointer: coarse)` the element gets `position: relative` and a centred `::after` of at
-  least 44×44 (`min()` with the element's own size when larger). Not on `nav` buttons that are already full-row.
+- Mixin `touch-target` (K1a): under `@media (pointer: coarse)` the element gets `position: relative` and a
+  centred `::after` of at least 44×44 (`min()` with the element's own size when larger). Not on `nav` buttons
+  that are already full-row.
 - Neighbours must not overlap: where two targets sit closer than 44 between centres (an interval's trash and
   «+»), the gap in the component grows on coarse pointers — or stop and list them for the app.
-- If one component's markup cannot take a pseudo-element (a native input), say so instead of wrapping it.
+- If a component's markup cannot take a pseudo-element (a native input), say so instead of wrapping it.
+- **Check (each):** the tests assert the mixin's rule is applied (jsdom does not lay out — test the rule's
+  presence, as `kit-tests` says); in Storybook with touch emulation at 390 px each control reacts to a tap just
+  outside its drawn edge.
 
-**Check:** the tests assert the mixin's class/rule is applied (jsdom does not lay out — test the computed
-rule's presence, as `kit-tests` says); in Storybook with touch emulation at 390 px each control reacts to a tap
-just outside its drawn edge. Commit `fix: a 44 px hit area on touch screens`.
+#### - [ ] K1a: the mixin, `Button`, `IconButton`
+
+**Files:** `styles/mixins.scss`, `Button/Button.module.scss`, `IconButton/IconButton.module.scss`, their
+`*.dom.test.tsx` and stories. Commit `fix: a 44 px hit area on touch screens (Button, IconButton)`.
+
+#### - [ ] K1b: `Switch`, `Modal` close button, `Input` password toggle
+
+**Files:** `Switch/Switch.module.scss`, `Modal/Modal.module.scss`, the `Input` password-toggle styles under
+`Input/InputShell/`, their tests and stories. Commit `fix: a 44 px hit area on touch screens (Switch, Modal, Input)`.
+
+#### - [ ] K1c: `TagSelect`, `TabsRounded`, `PhoneNumberField`
+
+**Files:** `TagSelect/TagSelect.module.scss`, `TabsRounded/styles.module.scss`,
+`PhoneNumberField/PhoneNumberField.module.scss`, tests and stories (`TabsRounded` has no test yet — add one).
+Also the neighbour-gap list for the app. Commit `fix: a 44 px hit area on touch screens (chips, tabs, phone)`.
 
 ### - [ ] K2: `SlotPicker` — the month, the scroll, the class name, empty days
 
