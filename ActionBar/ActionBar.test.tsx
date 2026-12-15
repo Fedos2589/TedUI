@@ -53,3 +53,17 @@ test('row and flush are marks on the bar, off by default', () => {
   expect(bar.hasAttribute('data-row')).toBe(true)
   expect(bar.hasAttribute('data-flush')).toBe(true)
 })
+
+test('a flush bar still covers the page edge to edge on mobile', async () => {
+  const { join } = await import('node:path')
+  const { compile } = await import('sass')
+  const css = compile(join(__dirname, 'ActionBar.module.scss')).css
+  const flush = css.match(
+    /@media[^{]*max-width[^{]*\{[\s\S]*?\.bar\[data-flush\]\s*\{([^}]*)\}/,
+  )?.[1]
+
+  // No side padding, so what the bar covers is painted sideways: a focused
+  // field scrolling under it must not show its outline beside the buttons.
+  expect(flush).toMatch(/box-shadow:[^;]*-100vw[^;]*100vw/)
+  expect(flush).toContain('var(--color-bw-white)')
+})

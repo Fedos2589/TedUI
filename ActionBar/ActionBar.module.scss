@@ -29,6 +29,12 @@
   &[data-flush] {
     @include mobile {
       padding-inline: 0;
+      // The page's own side margins are not the bar's: its white still goes to
+      // the screen's edges (shadows add no scroll width), or a focused field
+      // under it shows its outline beside the buttons.
+      box-shadow:
+        -100vw 0 0 var(--color-bw-white),
+        100vw 0 0 var(--color-bw-white);
     }
   }
 }
