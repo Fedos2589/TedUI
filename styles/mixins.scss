@@ -114,9 +114,12 @@ $thin-scrollbar-width: 6px;
 // coarse pointer a transparent ::after centred on the element, at least 44px
 // each way (the element's own size when larger). The element must not already
 // use ::after, and its neighbours must be 44px apart centre to centre.
-@mixin touch-target {
+//
+// `$position` is what the element is positioned as: pass `absolute` when it
+// already is (a `relative` here would pull it back into the flow).
+@mixin touch-target($position: relative) {
   @media (pointer: coarse) {
-    position: relative;
+    position: $position;
 
     &::after {
       content: '';

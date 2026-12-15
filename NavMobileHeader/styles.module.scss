@@ -1,3 +1,6 @@
+@use '../styles/mixins' as *;
+
+
 .header {
   position: sticky;
   top: 0;
@@ -27,6 +30,8 @@
   .backButton {
     position: static;
     padding-left: 0;
+    // Static again, so the tap area needs the button itself as its anchor.
+    @include touch-target;
   }
 
   // Long titles (e.g. a vacancy name) truncate on one line rather than wrapping
@@ -63,6 +68,7 @@
   padding: 4px;
   cursor: pointer;
   color: var(--color-bw-black);
+  @include touch-target(absolute);
 }
 
 .rightContent {

@@ -94,6 +94,11 @@ chosen option typed in).
 
 **Check:** tests for both; Storybook at 390 px. Commit `fix: chosen chips look chosen, the search starts empty`.
 
+#### - [x] K1d (from the review of #39): `Combobox` clear/chevron, `NavMobileHeader` back button
+
+Done in the same PR: both got `touch-target` (the back button is `absolute`, and `static` when left-aligned: the
+mixin takes the position as a parameter).
+
 ### Later, only if the app's V1 confirms
 
 - **K4 — a 24-hour `TimePicker`** (`first-booking:01.1, 04.3`): if a Russian phone shows AM/PM in the native

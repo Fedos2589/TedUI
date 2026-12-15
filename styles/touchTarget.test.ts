@@ -32,6 +32,8 @@ const families: Array<[string, string]> = [
   ['Switch', 'Switch/Switch.module.scss'],
   ['Tag', 'Tag/Tag.module.scss'],
   ['TabsRounded', 'TabsRounded/styles.module.scss'],
+  ['Combobox', 'Combobox/Combobox.module.scss'],
+  ['NavMobileHeader', 'NavMobileHeader/styles.module.scss'],
 ]
 
 test.each(families)(
@@ -81,4 +83,23 @@ test('TabsRounded small and medium rows keep their tabs apart on touch screens',
   const rules = coarseRules(css('TabsRounded/styles.module.scss'))
   expect(rules).toMatch(/\.size_small \.list \{[^}]*gap: 20px 12px/)
   expect(rules).toMatch(/\.size_medium \.list \{[^}]*gap: 12px 4px/)
+})
+
+test('a touch-target element that is already positioned keeps its position', () => {
+  const out = compileString(
+    `@use 'mixins' as *; .x { position: absolute; @include touch-target(absolute); }`,
+    { loadPaths: [join(ROOT, 'styles')] },
+  ).css
+  expect(coarseRules(out)).toMatch(/position: absolute/)
+  expect(coarseRules(out)).not.toMatch(/position: relative/)
+})
+
+test('NavMobileHeader back button stays absolutely positioned on touch screens', () => {
+  const rules = coarseRules(css('NavMobileHeader/styles.module.scss'))
+  expect(rules).toMatch(/\.backButton \{[^}]*position: absolute/)
+})
+
+test('NavMobileHeader left-aligned back button anchors its own tap area', () => {
+  const rules = coarseRules(css('NavMobileHeader/styles.module.scss'))
+  expect(rules).toMatch(/\.alignLeft \.backButton \{[^}]*position: relative/)
 })
