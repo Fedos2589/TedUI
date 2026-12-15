@@ -9,7 +9,7 @@
 `~/work/BookedUp-front/docs/plans/2026-12-15-usability-fixes-front.md` — its task X1 bumps the kit after K1–K3.
 Findings ids (`book:01.4` …) are rows of `~/work/BookedUp-front/docs/usability/<file>.md`.
 
-**Branch:** `fix/usability` from `main`, K1–K3 in one PR; then a minor release (skill `release`).
+**Branch:** `fix/usability` from `main`, K1a–K3 in one PR; then a minor release (skill `release`).
 
 ## Global constraints
 
@@ -37,7 +37,7 @@ country chip 40×22. Eight component families in one session was too much, so it
   presence, as `kit-tests` says); in Storybook with touch emulation at 390 px each control reacts to a tap just
   outside its drawn edge.
 
-#### - [ ] K1a: the mixin, `Button`, `IconButton`
+#### - [x] K1a: the mixin, `Button`, `IconButton`
 
 **Files:** `styles/mixins.scss`, `Button/Button.module.scss`, `IconButton/IconButton.module.scss`, their
 `*.dom.test.tsx` and stories. Commit `fix: a 44 px hit area on touch screens (Button, IconButton)`.

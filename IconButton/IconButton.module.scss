@@ -1,3 +1,5 @@
+@use '../styles/mixins' as *;
+
 .root {
   display: inline-flex;
   align-items: center;
@@ -10,6 +12,7 @@
   outline: none;
   flex-shrink: 0;
   padding: 0;
+  @include touch-target;
 
   &:focus:not(:focus-visible) {
     outline: none;

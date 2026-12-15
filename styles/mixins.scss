@@ -109,3 +109,23 @@ $thin-scrollbar-width: 6px;
     z-index: 10;
   }
 }
+
+// Grows what a finger can hit to 44x44 without changing what is drawn: on a
+// coarse pointer a transparent ::after centred on the element, at least 44px
+// each way (the element's own size when larger). The element must not already
+// use ::after, and its neighbours must be 44px apart centre to centre.
+@mixin touch-target {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}

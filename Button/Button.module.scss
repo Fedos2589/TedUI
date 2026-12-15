@@ -1,3 +1,5 @@
+@use '../styles/mixins' as *;
+
 // =============================================================================
 // Base
 // =============================================================================
@@ -22,6 +24,11 @@
   height: 32px;
   // Rendered as a link (`href`), it is still a button: no underline.
   text-decoration: none;
+
+  // A nav link is a full-row item already.
+  &:not(.nav) {
+    @include touch-target;
+  }
 
   &:focus:not(:focus-visible) {
     outline: none;
