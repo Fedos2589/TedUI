@@ -64,7 +64,9 @@ export function Combobox<Value = string>(props: ComboboxProps<Value>) {
 
   return (
     <BaseCombobox.Root<Value>
-      key={resetKey}
+      // A new root per mode: the phone controls the input, the desktop leaves it to
+      // Base UI, and a root switched between the two keeps an empty field.
+      key={`${resetKey}-${isMobile}`}
       items={props.options}
       value={props.value}
       inputValue={inputValue}
