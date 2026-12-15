@@ -76,25 +76,24 @@ describe('Button as a link', () => {
 })
 
 describe('Button nav', () => {
-  it('turns red for a destructive row, and only when asked', () => {
+  it('takes the color of any scheme it is given, and none by default', () => {
     render(
       <>
         <Button variant="nav">Edit</Button>
         <Button variant="nav" colorScheme="red">
           Delete
         </Button>
+        <Button variant="nav" colorScheme="blue">
+          Open
+        </Button>
       </>,
     )
 
-    expect(
-      screen
-        .getByRole('button', { name: 'Edit' })
-        .classList.contains(styles.navRed),
-    ).toBe(false)
-    expect(
-      screen
-        .getByRole('button', { name: 'Delete' })
-        .classList.contains(styles.navRed),
-    ).toBe(true)
+    const classes = (name: string) =>
+      screen.getByRole('button', { name }).classList
+    expect(classes('Edit').contains(styles.black)).toBe(false)
+    expect(classes('Edit').contains(styles.red)).toBe(false)
+    expect(classes('Delete').contains(styles.red)).toBe(true)
+    expect(classes('Open').contains(styles.blue)).toBe(true)
   })
 })

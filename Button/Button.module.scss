@@ -151,7 +151,8 @@
     }
   }
 
-  &.ghost {
+  &.ghost,
+  &.nav {
     color: var(--btn-black-bg);
 
     &[data-disabled] {
@@ -183,15 +184,6 @@
   }
 }
 
-// A destructive row of a menu: the same row, the red of the other red buttons.
-.navRed {
-  color: var(--color-red-300);
-
-  &[data-disabled] {
-    color: var(--color-grey-300);
-  }
-}
-
 .grey {
   &.solid {
     background: var(--btn-grey-bg);
@@ -211,7 +203,8 @@
     }
   }
 
-  &.ghost {
+  &.ghost,
+  &.nav {
     color: var(--btn-grey-text);
 
     &[data-disabled] {
@@ -239,7 +232,8 @@
     }
   }
 
-  &.ghost {
+  &.ghost,
+  &.nav {
     color: var(--btn-white-text);
 
     &[data-disabled] {
@@ -267,7 +261,8 @@
     }
   }
 
-  &.ghost {
+  &.ghost,
+  &.nav {
     color: var(--btn-light-blue-text);
 
     &[data-disabled] {
@@ -295,7 +290,8 @@
     }
   }
 
-  &.ghost {
+  &.ghost,
+  &.nav {
     color: var(--btn-blue-bg);
 
     &[data-disabled] {
@@ -323,7 +319,8 @@
     }
   }
 
-  &.ghost {
+  &.ghost,
+  &.nav {
     color: var(--btn-red-bg);
 
     &[data-disabled] {
@@ -351,7 +348,8 @@
     }
   }
 
-  &.ghost {
+  &.ghost,
+  &.nav {
     color: var(--btn-light-red-text);
 
     &[data-disabled] {
