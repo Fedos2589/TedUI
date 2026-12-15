@@ -1,3 +1,5 @@
+@use '../styles/mixins' as *;
+
 // =============================================================================
 // Base
 // =============================================================================
@@ -29,6 +31,12 @@
 
 .clickable {
   cursor: pointer;
+
+  // A split tag's root only holds the body and the remove button: the area goes
+  // on the body, or its ::after would sit over the remove button.
+  &:not(.split) {
+    @include touch-target;
+  }
 }
 
 .button {
@@ -50,6 +58,20 @@
   font: inherit;
   color: inherit;
   cursor: pointer;
+  @include touch-target;
+
+  // The remove button's 44px area reaches over the end of the label. The body
+  // wins there, and its own area stops at its right edge so it never covers the
+  // drawn remove button.
+  @media (pointer: coarse) {
+    z-index: 1;
+
+    &::after {
+      left: 0;
+      width: 100%;
+      transform: translateY(-50%);
+    }
+  }
 }
 
 .label {

@@ -1,3 +1,4 @@
+@use '../styles/mixins' as *;
 @use '../styles/breakpoints' as *;
 
 // ─── End-icon button (clear / chevron) ────────────────────────────────────────
@@ -11,6 +12,7 @@
   color: var(--color-grey-400);
   padding: 4px;
   margin: -4px;
+  @include touch-target;
 
   // `all: unset` above drops the outline too, so the ring has to come back.
   &:focus-visible {
